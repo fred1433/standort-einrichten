@@ -36,7 +36,7 @@ export const ABLEHNUNGSTEXT: Record<Ablehnung, string> = {
   anderer_standort: 'Die Freigabe gilt für einen anderen Standort. Nichts ausgeführt.',
   andere_aktion: 'Die Freigabe gilt für eine andere Aktion. Nichts ausgeführt.',
   anderes_ziel: 'Die Freigabe gilt für ein anderes Ziel. Nichts ausgeführt.',
-  inhalt_geaendert: 'Freigabe abgelaufen: Inhalt geändert. Nichts ausgeführt.',
+  inhalt_geaendert: 'Freigabe ungültig: Text geändert. Nichts ausgeführt.',
   bereits_verwendet: 'Diese Freigabe wurde schon verwendet. Nichts ausgeführt.',
 };
 

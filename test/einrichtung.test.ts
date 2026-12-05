@@ -115,7 +115,9 @@ describe('Einrichtung aus einer Zahlung', () => {
   it('Praxis: Heilmittelwerbegesetz wird geprüft, Treffer sperren die Anzeige', () => {
     const ok = einrichten(zahlung('lindenquell'), bestand(), new Vorgangsspeicher());
     if (ok.art !== 'angelegt') throw new Error('nicht angelegt');
-    expect(ok.dossiers[0].schritte.find((s) => s.id === 'hwg')!.zustand).toBe('geprueft');
+    const hwg = ok.dossiers[0].schritte.find((s) => s.id === 'hwg')!;
+    expect(hwg.zustand).toBe('vorbereitet');
+    expect(hwg.detail).toBe('Vorprüfung ohne Treffer. Die rechtliche Prüfung übernimmt ein Mensch.');
     expect(ok.vorgemerkt).toHaveLength(1);
 
     const z = zahlung('lindenquell');
@@ -126,5 +128,16 @@ describe('Einrichtung aus einer Zahlung', () => {
     expect(nein.dossiers[0].anzeigen[0].zustand).toBe('gesperrt_hwg');
     expect(nein.vorgemerkt).toEqual([]);
     expect(hwgTreffer({ titel: 'Garantiert schmerzfrei', text: '', knopf: '' })).toEqual(['garantiert', 'schmerzfrei']);
+  });
+});
+
+describe('Wortlaut der Dossiers', () => {
+  it('Zahlung, Zugänge und Tracking', () => {
+    const e = einrichten(zahlung('brueckwerk'), bestand(), new Vorgangsspeicher());
+    if (e.art !== 'angelegt') throw new Error('nicht angelegt');
+    const s = (id: string) => e.dossiers[0].schritte.find((x) => x.id === id)!;
+    expect(s('zahlung').detail).toBe('Bestätigt und genau einmal verarbeitet.');
+    expect(s('zugaenge').detail).toBe('Benötigte Zugänge erfasst. Der Kunde muss sie noch einrichten.');
+    expect(s('tracking').titel).toBe('Tracking bis zur Buchung');
   });
 });

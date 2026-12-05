@@ -53,7 +53,10 @@ export interface Bericht {
   kandidaten: Empfehlung[];
   gewaehlt: string[];
   hinweise: string[];
+  tabellenhinweis: string;
 }
+
+export const TABELLENHINWEIS = 'Buchungen zählen nach Buchungsdatum, wahrgenommene Termine nach Termindatum.';
 
 export const SCHWELLE = 0.25;
 export const VORWOCHEN = 4;
@@ -170,61 +173,84 @@ export function berichtErstellen(e: BerichtEingabe): Bericht {
     const k = kennzahlen(e.meta, e.kalender, s.id, e.kw, hinweise);
     const id = (x: string) => `${s.id}.${x}`;
     const metaQ = k.metaZeilen.map((z) => ({ datei: e.dateien.meta, kennung: z.id, text: `${tagKurz(z.beginn.slice(0, 10))} ${z.kampagneId}: ${euro(z.ausgabenCent)}, ${anzahl(z.besuche)} Besuche` }));
+    const hatMeta = k.metaZeilen.length > 0;
     const gebucht = k.ber.gezaehlt.length;
     const zug = k.zugeordnet.length;
     const unb = k.unbekannt.length;
-    const anteil = gebucht ? zug / gebucht : 0;
-    const zuverlaessig = gebucht > 0 && anteil >= 0.5;
-    const kosten = zug ? Math.round(k.ausgabenCent / zug) : null;
+    const anteil = gebucht ? zug / gebucht : null;
+    const zuverlaessig = hatMeta && anteil !== null && anteil >= 0.5;
+    const kosten = hatMeta && zug ? Math.round(k.ausgabenCent / zug) : null;
+    const ohneMeta = `Keine Meta-Zeilen für ${s.name} in ${kwSchluessel(e.kw)}`;
+    const zugQ = k.zugeordnet.map((b) => bq(b, '; zugeordnet'));
+    const buchungen = (n: number) => `${anzahl(n)} ${plural(n, 'Buchung', 'Buchungen')}`;
 
-    neu({ id: id('ausgaben'), label: 'Werbeausgaben', art: 'euro', wert: k.ausgabenCent, rechnung: `Summe der ${k.metaZeilen.length} Zeilen = ${euro(k.ausgabenCent)}`, quellen: metaQ });
-    neu({ id: id('besucher'), label: 'Besucher aus Anzeigen', art: 'anzahl', wert: k.besucher, rechnung: `Summe der Besuche der Buchungsseite = ${anzahl(k.besucher)}`, quellen: metaQ });
+    if (hatMeta) {
+      neu({ id: id('ausgaben'), label: 'Werbeausgaben', art: 'euro', wert: k.ausgabenCent, rechnung: `Summe der ${k.metaZeilen.length} Zeilen = ${euro(k.ausgabenCent)}`, quellen: metaQ });
+      neu({ id: id('besucher'), label: 'Besuche über Anzeigen', art: 'anzahl', wert: k.besucher, rechnung: `Summe der Besuche der Buchungsseite = ${anzahl(k.besucher)}`, quellen: metaQ });
+    } else {
+      neu({ id: id('ausgaben'), label: 'Werbeausgaben', art: 'fehlt', wert: null, anzeige: 'fehlt', rechnung: ohneMeta, quellen: [] });
+      neu({ id: id('besucher'), label: 'Besuche über Anzeigen', art: 'fehlt', wert: null, anzeige: 'fehlt', rechnung: ohneMeta, quellen: [] });
+    }
     neu({
       id: id('gebucht'), label: 'Gebucht', art: 'anzahl', wert: gebucht,
       rechnung: `${anzahl(k.ber.roh.length)} Einträge im Kalender, minus ${anzahl(k.ber.doppelt.length)} ${plural(k.ber.doppelt.length, 'Doppelbuchung', 'Doppelbuchungen')}, minus ${anzahl(k.ber.storniert.length)} ${plural(k.ber.storniert.length, 'Stornierung', 'Stornierungen')} = ${anzahl(gebucht)}`,
       quellen: [...k.ber.gezaehlt.map((b) => bq(b)), ...k.ber.doppelt.map((d) => bq(d.b, `; nicht gezählt, Duplikat von ${d.von}`)), ...k.ber.storniert.map((b) => bq(b, '; nicht gezählt, storniert'))],
     });
     neu({ id: id('doppelt'), label: 'Doppelte Buchungen', art: 'anzahl', wert: k.ber.doppelt.length, rechnung: 'Gleicher Kontakt, gleiches Angebot, gleiche Woche: nur die erste zählt', quellen: k.ber.doppelt.map((d) => bq(d.b, `; Duplikat von ${d.von}`)) });
-    neu({ id: id('storniert'), label: 'Stornierungen', art: 'anzahl', wert: k.ber.storniert.length, rechnung: 'Status „storniert“ im Kalender', quellen: k.ber.storniert.map((b) => bq(b)) });
+    neu({ id: id('storniert'), label: 'Stornierungen', art: 'anzahl', wert: k.ber.storniert.length, rechnung: 'Status „storniert“ im Kalender', quellen: k.ber.storniert.map((b) => bq(b, '; storniert')) });
     neu({ id: id('zugeordnet'), label: 'Einer Anzeige zugeordnet', art: 'anzahl', wert: zug, rechnung: `Buchungen mit Kampagnenkennung dieses Standorts = ${anzahl(zug)}`, quellen: k.zugeordnet.map((b) => bq(b)) });
     neu({ id: id('unbekannt'), label: 'Herkunft unbekannt', art: 'anzahl', wert: unb, rechnung: `${anzahl(gebucht)} gebucht minus ${anzahl(zug)} zugeordnet = ${anzahl(unb)}`, quellen: k.unbekannt.map((b) => bq(b)) });
     neu({
-      id: id('kosten'), label: 'Kosten pro gebuchtem Termin', art: 'euro', wert: zuverlaessig ? kosten : null,
-      anzeige: zuverlaessig && kosten !== null ? undefined : 'nicht aussagekräftig',
-      rechnung: kosten !== null ? `${euro(k.ausgabenCent)} ÷ ${anzahl(zug)} zugeordnete Buchungen = ${euro(kosten)}${zuverlaessig ? '' : '; weniger als die Hälfte der Buchungen zugeordnet, daher nicht ausgewiesen'}` : 'Keine zugeordnete Buchung',
-      quellen: metaQ,
+      id: id('kosten'), label: 'Kosten pro zugeordneter Buchung', art: 'euro', wert: zuverlaessig ? kosten : null,
+      anzeige: !hatMeta ? 'fehlt' : zuverlaessig && kosten !== null ? undefined : 'nicht aussagekräftig',
+      rechnung: !hatMeta ? ohneMeta
+        : kosten !== null ? `${euro(k.ausgabenCent)} ÷ ${anzahl(zug)} ${plural(zug, 'zugeordnete Buchung', 'zugeordnete Buchungen')} = ${euro(kosten)}${zuverlaessig ? '' : '; weniger als die Hälfte der Buchungen zugeordnet, daher nicht ausgewiesen'}` : 'Keine zugeordnete Buchung',
+      quellen: [...metaQ, ...zugQ],
     });
     neu({ id: id('termine'), label: 'Termine dieser Woche', art: 'anzahl', wert: k.termine.length, rechnung: 'Bestätigte, nicht doppelte Buchungen mit Termin in dieser Woche', quellen: k.termine.map((b) => bq(b, `; Termin ${tagKurz(lokalesDatum(Date.parse(b.termin), BERLIN))}`)) });
-    neu({ id: id('gekommen'), label: 'Gekommen', art: 'anzahl', wert: k.gekommen.length, rechnung: `Termine dieser Woche mit Status „erschienen“ = ${anzahl(k.gekommen.length)}`, quellen: k.gekommen.map((b) => bq(b, '; erschienen')) });
+    neu({ id: id('gekommen'), label: 'Gekommen', art: 'anzahl', wert: k.gekommen.length, rechnung: `Termine dieser Woche, die wahrgenommen wurden = ${anzahl(k.gekommen.length)}`, quellen: k.gekommen.map((b) => bq(b, '; wahrgenommen')) });
     neu({ id: id('abgeschlossen'), label: 'Abgeschlossen', art: 'fehlt', wert: null, rechnung: 'Die Beispieldaten enthalten keine Vertragsabschlüsse.', quellen: [] });
 
     // Vorwochen für die Abweichung
     const vor = Array.from({ length: VORWOCHEN }, (_, i) => vorwoche(e.kw, i + 1)).reverse();
     const vk = vor.map((w) => ({ w, k: kennzahlen(e.meta, e.kalender, s.id, w, hinweise) }));
     const anteile = vk.map(({ k: x }) => (x.ber.gezaehlt.length ? x.zugeordnet.length / x.ber.gezaehlt.length : 0));
-    const kostenV = vk.map(({ k: x }) => (x.zugeordnet.length ? Math.round(x.ausgabenCent / x.zugeordnet.length) : NaN));
+    const kostenV = vk.map(({ k: x }) => (x.metaZeilen.length && x.zugeordnet.length ? Math.round(x.ausgabenCent / x.zugeordnet.length) : NaN));
     const anteilMedian = median(anteile);
     const kostenMedian = kostenV.every(Number.isFinite) ? Math.round(median(kostenV)) : null;
     const vorQ = (werte: string[]): Quelle[] => vk.map(({ w }, i) => ({ datei: `${e.dateien.meta}, ${e.dateien.kalender}`, kennung: kwSchluessel(w), text: `KW ${w.woche}: ${werte[i]}` }));
 
-    neu({ id: id('anteil'), label: 'Anteil zugeordnet', art: 'prozent', wert: anteil, rechnung: `${anzahl(zug)} ÷ ${anzahl(gebucht)} = ${prozent(anteil)}`, quellen: [] });
+    const gebuchtQ = [
+      ...k.ber.gezaehlt.map((b) => bq(b, k.zugeordnet.includes(b) ? '; zugeordnet' : '; nicht zugeordnet')),
+      ...k.ber.doppelt.map((d) => bq(d.b, `; nicht gezählt, Duplikat von ${d.von}`)),
+      ...k.ber.storniert.map((b) => bq(b, '; nicht gezählt, storniert')),
+    ];
+    neu({
+      id: id('anteil'), label: 'Anteil zugeordnet', art: 'prozent', wert: anteil,
+      anzeige: anteil === null ? 'keine Buchungen' : undefined,
+      rechnung: anteil === null ? 'Keine Buchung in dieser Woche' : `${anzahl(zug)} ÷ ${anzahl(gebucht)} = ${prozent(anteil)}`,
+      quellen: gebuchtQ,
+    });
     neu({ id: id('anteilMedian'), label: 'Anteil zugeordnet, Median der Vorwochen', art: 'prozent', wert: anteilMedian, rechnung: `Median von ${anteile.map(prozent).join(', ')}`, quellen: vorQ(anteile.map(prozent)) });
 
-    const anteilAlarm = anteilMedian > 0 && (anteil - anteilMedian) / anteilMedian <= -SCHWELLE;
+    const anteilAlarm = anteil !== null && anteilMedian > 0 && (anteil - anteilMedian) / anteilMedian <= -SCHWELLE;
     let kostenAlarm = false;
     if (kostenMedian !== null) {
-      neu({ id: id('kostenMedian'), label: 'Kosten pro gebuchtem Termin, Median der Vorwochen', art: 'euro', wert: kostenMedian, rechnung: `Median von ${kostenV.map(euro).join(', ')}`, quellen: vorQ(kostenV.map(euro)) });
+      neu({ id: id('kostenMedian'), label: 'Kosten pro zugeordneter Buchung, Median der Vorwochen', art: 'euro', wert: kostenMedian, rechnung: `Median von ${kostenV.map(euro).join(', ')}`, quellen: vorQ(kostenV.map(euro)) });
       if (zuverlaessig && kosten !== null && anteilMedian >= 0.5) {
         const d = (kosten - kostenMedian) / kostenMedian;
-        neu({ id: id('kostenDelta'), label: 'Abweichung der Kosten pro Termin', art: 'delta', wert: d, rechnung: `(${euro(kosten)} − ${euro(kostenMedian)}) ÷ ${euro(kostenMedian)} = ${delta(d)}`, quellen: [] });
+        neu({ id: id('kostenDelta'), label: 'Abweichung der Kosten pro zugeordneter Buchung', art: 'delta', wert: d, rechnung: `(${euro(kosten)} − ${euro(kostenMedian)}) ÷ ${euro(kostenMedian)} = ${delta(d)}`, quellen: [...metriken[id('kosten')].quellen, ...metriken[id('kostenMedian')].quellen] });
         kostenAlarm = Math.abs(d) >= SCHWELLE;
       }
     }
 
-    const satz: Teil[][] = [[
-      m(id('besucher')), ' Besucher aus Anzeigen, ', m(id('gebucht')), ` ${plural(gebucht, 'Buchung', 'Buchungen')} im Kalender, davon `,
+    const satz: Teil[][] = [];
+    if (!hatMeta) satz.push(['Keine Meta-Daten in dieser Woche: Besuche über Anzeigen, Werbeausgaben und Kosten pro zugeordneter Buchung fehlen.']);
+    if (gebucht === 0) satz.push(hatMeta ? [m(id('besucher')), ' Besuche über Anzeigen, keine Buchungen im Kalender.'] : ['Keine Buchungen im Kalender.']);
+    else satz.push([
+      ...(hatMeta ? [m(id('besucher')), ' Besuche über Anzeigen, '] : []), m(id('gebucht')), ` ${plural(gebucht, 'Buchung', 'Buchungen')} im Kalender, davon `,
       m(id('zugeordnet')), ' einer Anzeige zugeordnet.',
-    ]];
+    ]);
     if (unb > 0) satz.push(['Bei ', m(id('unbekannt')), ` ${plural(unb, 'Buchung', 'Buchungen')} ist die Herkunft unbekannt.`]);
     if (k.ber.doppelt.length || k.ber.storniert.length) {
       const t: Teil[] = ['Nicht mitgezählt: '];
@@ -235,36 +261,44 @@ export function berichtErstellen(e: BerichtEingabe): Bericht {
       satz.push(t);
     }
     if (zuverlaessig && kosten !== null) {
-      satz.push(['Kosten pro gebuchtem Termin: ', m(id('kosten')), ', also ', m(id('ausgaben')), ' Werbeausgaben geteilt durch ', m(id('zugeordnet')), ' zugeordnete Buchungen.']);
-    } else {
-      satz.push(['Kosten pro gebuchtem Termin: nicht aussagekräftig, solange nur ', m(id('zugeordnet')), ' von ', m(id('gebucht')), ' Buchungen einer Anzeige zugeordnet ', plural(zug, 'ist', 'sind'), '. Attribution prüfen.']);
+      satz.push(['Kosten pro zugeordneter Buchung: ', m(id('kosten')), ', also ', m(id('ausgaben')), ' Werbeausgaben geteilt durch ', m(id('zugeordnet')), ` ${plural(zug, 'zugeordnete Buchung', 'zugeordnete Buchungen')}.`]);
+    } else if (hatMeta && gebucht > 0) {
+      satz.push(['Kosten pro zugeordneter Buchung: nicht aussagekräftig, solange nur ', m(id('zugeordnet')), ' von ', m(id('gebucht')), ` ${plural(gebucht, 'Buchung', 'Buchungen')} einer Anzeige zugeordnet `, zug === 1 || gebucht === 1 ? 'ist' : 'sind', '. Attribution prüfen.']);
     }
-    satz.push(['Gekommen: Bei ', m(id('gekommen')), ' von ', m(id('termine')), ' Terminen dieser Woche ist die Person erschienen. Abgeschlossen: nicht in den Beispieldaten.']);
+    if (k.termine.length) {
+      satz.push(['Gekommen: ', m(id('gekommen')), ' von ', m(id('termine')), ` ${plural(k.termine.length, 'Termin', 'Terminen')} dieser Woche ${k.gekommen.length === 1 ? 'wurde' : 'wurden'} wahrgenommen. Abgeschlossen: nicht in den Beispieldaten.`]);
+    } else {
+      satz.push(['Gekommen: keine Termine in dieser Woche. Abgeschlossen: nicht in den Beispieldaten.']);
+    }
     abschnitte.push({ id: `standort.${s.id}`, titel: s.name, saetze: satz });
 
     let alarm: string | null = null;
     if (anteilAlarm) {
       alarm = 'Attribution prüfen';
       abweichungen.push([`${s.name}: `, m(id('anteil')), ' der Buchungen sind einer Anzeige zugeordnet, im Median der vier Vorwochen waren es ', m(id('anteilMedian')), '. Attribution prüfen.']);
-      kandidaten.push({ id: `zuordnung_pruefen:${s.id}`, teile: [`${s.name}: Bei `, m(id('unbekannt')), ' von ', m(id('gebucht')), ' Buchungen fehlt die Kampagnenkennung. Buchungsstrecke und Kennung prüfen, Budget bis dahin nicht ändern.'] });
+      kandidaten.push({ id: `zuordnung_pruefen:${s.id}`, teile: [`${s.name}: Bei `, m(id('unbekannt')), ' von ', m(id('gebucht')), ` ${plural(gebucht, 'Buchung', 'Buchungen')} fehlt die Kampagnenkennung. Buchungsstrecke und Kennung prüfen, Budget bis dahin nicht ändern.`] });
     }
     if (kostenAlarm) {
       alarm = alarm ?? 'Kosten prüfen';
-      abweichungen.push([`${s.name}: Kosten pro gebuchtem Termin `, m(id('kostenDelta')), ' gegenüber dem Median der vier Vorwochen (', m(id('kostenMedian')), ').']);
+      abweichungen.push([`${s.name}: Kosten pro zugeordneter Buchung `, m(id('kostenDelta')), ' gegenüber dem Median der vier Vorwochen (', m(id('kostenMedian')), ').']);
       kandidaten.push({ id: `variante_entwerfen:${s.id}`, teile: [`${s.name}: eine zweite Anzeigenvariante entwerfen und zur Freigabe vorlegen.`] });
     }
-    if (!anteilAlarm && !kostenAlarm) abweichungen.push([`${s.name}: keine Abweichung über der Schwelle von `, m('schwelle'), '.']);
+    if (!anteilAlarm && !kostenAlarm) {
+      abweichungen.push(hatMeta && gebucht > 0
+        ? [`${s.name}: keine Abweichung über der Schwelle von `, m('schwelle'), '.']
+        : [`${s.name}: keine Abweichung berechnet, ${hatMeta ? 'keine Buchungen' : 'keine Meta-Daten'} in dieser Woche.`]);
+    }
 
     standorte.push({
       id: s.id, name: s.name, alarm,
       zeilen: [
-        { label: 'Besucher', m: id('besucher') },
+        { label: 'Besuche über Anzeigen', m: id('besucher') },
         { label: 'Gebucht', m: id('gebucht') },
         { label: 'davon einer Anzeige zugeordnet', m: id('zugeordnet') },
         { label: 'Gekommen', m: id('gekommen') },
         { label: 'Abgeschlossen', m: id('abgeschlossen') },
         { label: 'Werbeausgaben', m: id('ausgaben') },
-        { label: 'Kosten pro gebuchtem Termin', m: id('kosten') },
+        { label: 'Kosten pro zugeordneter Buchung', m: id('kosten') },
       ],
     });
   }
@@ -280,7 +314,7 @@ export function berichtErstellen(e: BerichtEingabe): Bericht {
     saetze: gewaehlt.length ? gewaehlt.map((g) => kandidaten.find((k) => k.id === g)!.teile) : [['Noch keine Empfehlung gewählt.']],
   });
 
-  return { kunde: e.kunde, kw: kwSchluessel(e.kw), standorte, abschnitte, metriken, kandidaten, gewaehlt, hinweise: [...hinweise] };
+  return { kunde: e.kunde, kw: kwSchluessel(e.kw), standorte, abschnitte, metriken, kandidaten, gewaehlt, hinweise: [...hinweise], tabellenhinweis: TABELLENHINWEIS };
 }
 
 export function teilText(t: Teil, b: Bericht): string {
@@ -292,9 +326,9 @@ export function alsText(b: Bericht): string {
 }
 
 export function alsMarkdown(b: Bericht): string {
-  const kopf = `# Wochenbericht, Entwurf zur Prüfung\n\n_Demonstration mit fiktiven Daten._\n`;
+  const kopf = `# Wochenbericht (Entwurf)\n\n_Demonstration mit fiktiven Daten._\n`;
   const tabelle = ['', `| | ${b.standorte.map((s) => s.name).join(' | ')} |`, `|---|${b.standorte.map(() => '---:').join('|')}|`,
-    ...b.standorte[0].zeilen.map((z, i) => `| ${z.label} | ${b.standorte.map((s) => b.metriken[s.zeilen[i].m].anzeige).join(' | ')} |`), ''].join('\n');
+    ...b.standorte[0].zeilen.map((z, i) => `| ${z.label} | ${b.standorte.map((s) => b.metriken[s.zeilen[i].m].anzeige).join(' | ')} |`), '', `_${b.tabellenhinweis}_`, ''].join('\n');
   const teile = b.abschnitte.map((a) => `## ${a.titel}\n\n${a.saetze.map((s) => s.map((t) => teilText(t, b)).join('')).join(' ')}`).join('\n\n');
   return `${kopf}${tabelle}\n${teile}\n`;
 }

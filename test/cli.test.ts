@@ -26,7 +26,8 @@ describe('Kommandozeile', () => {
     expect(cli('einrichten', 'daten/zahlungen/brueckwerk.json').stdout).toContain('schon verarbeitet');
     const ohne = cli('ausfuehren', V);
     expect(ohne.status).toBe(3);
-    expect(ohne.stdout).toContain('Keine Freigabe');
+    expect(ohne.stdout).toContain('Abgelehnt. Keine Freigabe vorhanden.');
+    expect(ohne.stdout).not.toMatch(/:\s*\S[^.\n]*:/);
     expect(cli('freigeben', V, '--person', 'Test').status).toBe(0);
     expect(cli('ausfuehren', V).status).toBe(0);
     expect(cli('ausfuehren', V).stdout).toContain('schon verwendet');
@@ -65,5 +66,14 @@ describe('Kommandozeile', () => {
     expect(r.status).toBe(2);
     expect(r.stdout).toContain('unzulässige Zeichen');
     expect(existsSync(join(wurzel, 'ausserhalb'))).toBe(false);
+  });
+
+  it('Szenario: freigegeben wird als Kunde (Beispiel)', () => {
+    const laeufe = mkdtempSync(join(tmpdir(), 'standort-'));
+    expect(cliIn(laeufe, 'szenario').status).toBe(0);
+    const probe = readFileSync(join(laeufe, 'szenario', 'freigabe-probe.json'), 'utf8');
+    expect(probe).toContain('Kunde (Beispiel)');
+    expect(probe).not.toContain('Strategist');
+    expect(probe).not.toMatch(/Abgelehnt:|abgelaufen/);
   });
 });

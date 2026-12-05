@@ -136,7 +136,7 @@ const befehle: Record<string, (args: string[]) => number> = {
     const r = c.ausfuehren(a, fid);
     schreiben(join(ZUSTAND, 'freigaben.json'), reg.alle());
     schreiben(join(ZUSTAND, 'connector.json'), c.ausgefuehrt);
-    if (!r.ok) { console.log(`Abgelehnt: ${r.text}`); return 3; }
+    if (!r.ok) { console.log(`Abgelehnt. ${r.text}`); return 3; }
     console.log(`Ausgeführt (Simulation): Aktion ${r.ausfuehrung.nr}, ${a.aktion} nach ${a.ziel}, Freigabe ${r.ausfuehrung.freigabeId}.`);
     return 0;
   },
@@ -161,9 +161,10 @@ const befehle: Record<string, (args: string[]) => number> = {
 
     const r1 = con.ausfuehren(a);
     notiere('Ohne Freigabe veröffentlichen', r1.ok ? 'ausgeführt' : r1.text);
-    const f = reg.erteilen(a, 'Strategist (Beispiel)');
+    const person = 'Kunde (Beispiel)';
+    const f = reg.erteilen(a, person);
     const r2 = con.ausfuehren(a, f.id);
-    notiere(`Fassung ${buch.nummer(a.vorgangId, a.inhalt)} freigeben`, r2.ok ? `ausgeführt, Aktion ${r2.ausfuehrung.nr}` : r2.text);
+    notiere(`Fassung ${buch.nummer(a.vorgangId, a.inhalt)} freigeben durch „${person}“`, r2.ok ? `ausgeführt, Aktion ${r2.ausfuehrung.nr}` : r2.text);
     const geaendert: GeplanteAktion = { ...a, inhalt: { ...(a.inhalt as object), text: (a.inhalt as { text: string }).text.replace('Coach', 'Trainer') } };
     const r3 = con.ausfuehren(geaendert, f.id);
     notiere(`Ein Wort geändert (Fassung ${buch.nummer(a.vorgangId, geaendert.inhalt)}), alte Freigabe`, r3.ok ? 'ausgeführt' : r3.text);

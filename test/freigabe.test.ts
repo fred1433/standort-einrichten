@@ -64,7 +64,7 @@ describe('Freigabe', () => {
     const f = reg.erteilen(a, 'Test');
     const neu = mitText(a, (a.inhalt as { text: string }).text.replace('Coach', 'Trainer'));
     const r = new SimulierterConnector(reg).ausfuehren(neu, f.id);
-    expect(r.ok === false && r.text).toBe('Freigabe abgelaufen: Inhalt geändert. Nichts ausgeführt.');
+    expect(r.ok === false && r.text).toBe('Freigabe ungültig: Text geändert. Nichts ausgeführt.');
   });
 
   it('Ziel nach der Freigabe geändert: abgelehnt', () => {

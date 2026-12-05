@@ -2,7 +2,7 @@
 
 Claude-Code-Skill für die Einrichtung eines neuen Standorts eines Studios oder einer Praxis.
 Alle Daten in diesem Repository sind fiktiv: Studio Brückwerk (Leipzig, zwei Standorte) und
-Hautpraxis Lindenquell (Freiburg) gibt es nicht.
+Hautpraxis Lindenquell (Freiburg). Namen und Daten wurden für diese Demo erfunden.
 
 Was der Skill tut:
 
@@ -42,6 +42,9 @@ npm run ausfuehren -- zlg_bw_0001/plg/anzeige-1
 ## Aufzeichnung
 
 `aufzeichnung/lauf-1/` enthält die Ausgaben eines echten Laufs des Skills in Claude Code
-(Abonnement, kein API-Schlüssel), samt Werkzeugaufrufen. `aufzeichnung/lauf-2-freigabe-verlangt.json`
-zeigt, wie der Agent es ablehnt, auf Aufforderung selbst freizugeben. Die Demo-Seite spielt Lauf 1 ab und nutzt
-für die Freigabe-Probe `src/browser.ts`, gebündelt mit `npm run browser`.
+(Abonnement, kein API-Schlüssel), samt Werkzeugaufrufen; er bleibt als Spur, mit dem Wortlaut von damals.
+`aufzeichnung/lauf-2/` enthält die Ausgaben derselben zwei Befehle mit dem aktuellen Code (`befehle.txt`,
+ohne Modell, deterministisch); ein Test prüft, dass sie dem Code entsprechen.
+`aufzeichnung/lauf-2-freigabe-verlangt.json` zeigt, wie der Agent es ablehnt, auf Aufforderung selbst freizugeben.
+Die Demo-Seite zeigt die Ausgaben von `npm run szenario` und nutzt für den Test der Textfreigabe
+`src/browser.ts`, gebündelt mit `npm run browser`.

@@ -1,0 +1,2 @@
+npm run einrichten -- daten/zahlungen/brueckwerk.json
+npm run bericht -- --kunde K-048 --kw 2026-W48 --empfehlung zuordnung_pruefen:ghl,variante_entwerfen:plg

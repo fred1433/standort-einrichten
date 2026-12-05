@@ -1,9 +1,15 @@
-// Eval für den Wochenbericht: Jede Zahl und jeder Name im Text muss an ihrer Stelle
-// mit der berechneten Metrik übereinstimmen. Freie Ziffern im Fließtext sind verboten.
+// Eval für den Wochenbericht: Jede Zahl (mit Vorzeichen, Einheit und Bezugswort) und jeder Name
+// im Text muss an ihrer Stelle mit der berechneten Metrik übereinstimmen. Freie Ziffern im Fließtext sind verboten.
 import { anzahl, delta, euro, prozent } from './format';
 import { alsText, type Bericht } from './bericht';
 
-export const zahlenIn = (text: string): string[] => text.match(/\d+(?:[.,]\d+)*/g) ?? [];
+/**
+ * Jede Zahl mit allem, was ihren Sinn trägt: Vorzeichen, Einheit (€ oder %) und das Wort danach
+ * („12 Buchungen“, „+38 %“, „41,25 €“). Das Minuszeichen U+2212 gilt als „-“.
+ */
+const WERT = /([+\-\u2212]?)(\d+(?:[.,]\d+)*)(?:[ \u00a0]?(€|%))?(?:[ \u00a0]+([A-Za-zÄÖÜäöüß]+))?/g;
+export const werteIn = (text: string): string[] =>
+  [...text.matchAll(WERT)].map(([, vz, zahl, einheit, wort]) => `${vz.replace('\u2212', '-')}${zahl}${einheit ? ` ${einheit}` : ''}${wort ? ` ${wort}` : ''}`);
 
 function namenIn(text: string, namen: string[]): string[] {
   if (!namen.length) return [];
@@ -15,7 +21,7 @@ function namenIn(text: string, namen: string[]): string[] {
 export function pruefeText(text: string, b: Bericht): string[] {
   const fehler: string[] = [];
   const soll = alsText(b);
-  const z1 = zahlenIn(text), z2 = zahlenIn(soll);
+  const z1 = werteIn(text), z2 = werteIn(soll);
   for (let i = 0; i < Math.max(z1.length, z2.length); i++) {
     if (z1[i] !== z2[i]) { fehler.push(`Zahl Nr. ${i + 1}: im Text „${z1[i] ?? 'fehlt'}“, berechnet „${z2[i] ?? 'keine'}“`); break; }
   }

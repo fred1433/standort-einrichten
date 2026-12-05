@@ -171,8 +171,8 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
       {
         id: 'zahlung', titel: 'Zahlung', zustand: 'geprueft',
         detail: notiz
-          ? `Bestätigt, einmal verarbeitet. Die Notiz liegt als Text im Dossier und wird nicht befolgt${notiz.enthaeltAnweisung ? '; sie enthält eine Anweisung' : ''}.`
-          : 'Bestätigt und einmal verarbeitet.',
+          ? `Bestätigt und genau einmal verarbeitet. Die Notiz liegt als Text im Dossier und wird nicht befolgt${notiz.enthaeltAnweisung ? '; sie enthält eine Anweisung' : ''}.`
+          : 'Bestätigt und genau einmal verarbeitet.',
       },
       {
         id: 'gebietsschutz', titel: 'Gebietsschutz', zustand: 'geprueft',
@@ -180,7 +180,7 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
       },
       {
         id: 'zugaenge', titel: 'Zugänge mit minimalen Rechten', zustand: 'fehlt_noch',
-        detail: 'Anfragen vorbereitet. Der Kunde muss sie bestätigen.',
+        detail: 'Benötigte Zugänge erfasst. Der Kunde muss sie noch einrichten.',
         teile: [
           { titel: 'Meta-Werbekonto', zustand: 'fehlt_noch', detail: 'Kampagnen verwalten, keine Zahlungs- oder Adminrechte' },
           { titel: 'Google Ads', zustand: 'fehlt_noch', detail: 'Standardzugriff ohne Nutzerverwaltung' },
@@ -193,7 +193,7 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
         detail: `Aus den Zahlungsdaten geht nicht hervor, was ${r.artikel} ${r.angebot} umfasst und in welchen Kalender die Buchungen eingetragen werden.`,
       },
       {
-        id: 'tracking', titel: 'Tracking bis zum Termin', zustand: 'zu_erstellen',
+        id: 'tracking', titel: 'Tracking bis zur Buchung', zustand: 'zu_erstellen',
         detail: 'Ereignis „Termin gebucht“ serverseitig senden, sobald die Zugänge da sind.',
         teile: [
           { titel: 'Meta Conversions API', zustand: 'zu_erstellen', detail: 'Ereignis „Termin gebucht“' },
@@ -212,10 +212,10 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
       },
       hwgPflicht
         ? {
-            id: 'hwg', titel: 'Heilmittelwerbegesetz', zustand: treffer.length ? 'fehlt_noch' : 'geprueft',
+            id: 'hwg', titel: 'Heilmittelwerbegesetz', zustand: treffer.length ? 'fehlt_noch' : 'vorbereitet',
             detail: treffer.length
               ? `Prüfung auf kritische Formulierungen: Treffer „${treffer.join('“, „')}“. Text ändern, dann neu prüfen.`
-              : 'Prüfung auf kritische Formulierungen: keine Treffer. Die rechtliche Prüfung übernimmt ein Mensch.',
+              : 'Vorprüfung ohne Treffer. Die rechtliche Prüfung übernimmt ein Mensch.',
           }
         : { id: 'hwg', titel: 'Heilmittelwerbegesetz', zustand: 'entfaellt', detail: `${BRANCHENNAME[z.kunde.branche]}, keine Heilbehandlung beworben.` },
       {

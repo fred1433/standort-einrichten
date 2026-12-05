@@ -1,0 +1,326 @@
+[
+  {
+    "id": "zlg_bw_0001/plg",
+    "zahlungId": "zlg_bw_0001",
+    "kunde": {
+      "id": "K-048",
+      "name": "Studio Brückwerk",
+      "branche": "fitnessstudio"
+    },
+    "paket": {
+      "name": "Beispielpaket",
+      "anzeigenJeStandort": 4
+    },
+    "standort": {
+      "id": "plg",
+      "name": "Plagwitz",
+      "stadt": "Leipzig",
+      "bezirk": "Plagwitz",
+      "ortsangabe": "in Plagwitz"
+    },
+    "register": {
+      "anrede": "du",
+      "angebot": "Probetraining",
+      "artikel": "das",
+      "artikelAkk": "das",
+      "knopf": "Probetraining buchen"
+    },
+    "schritte": [
+      {
+        "id": "zahlung",
+        "titel": "Zahlung",
+        "zustand": "geprueft",
+        "detail": "Bestätigt und genau einmal verarbeitet."
+      },
+      {
+        "id": "gebietsschutz",
+        "titel": "Gebietsschutz",
+        "zustand": "geprueft",
+        "detail": "Kein anderes Fitnessstudio unter den Kunden in Leipzig-Plagwitz."
+      },
+      {
+        "id": "zugaenge",
+        "titel": "Zugänge mit minimalen Rechten",
+        "zustand": "fehlt_noch",
+        "detail": "Benötigte Zugänge erfasst. Der Kunde muss sie noch einrichten.",
+        "teile": [
+          {
+            "titel": "Meta-Werbekonto",
+            "zustand": "fehlt_noch",
+            "detail": "Kampagnen verwalten, keine Zahlungs- oder Adminrechte"
+          },
+          {
+            "titel": "Google Ads",
+            "zustand": "fehlt_noch",
+            "detail": "Standardzugriff ohne Nutzerverwaltung"
+          },
+          {
+            "titel": "Website-Statistik",
+            "zustand": "fehlt_noch",
+            "detail": "nur lesen"
+          },
+          {
+            "titel": "Buchungssystem",
+            "zustand": "fehlt_noch",
+            "detail": "Termine lesen"
+          }
+        ]
+      },
+      {
+        "id": "angebot",
+        "titel": "Angebot und Kalender",
+        "zustand": "fehlt_noch",
+        "detail": "Aus den Zahlungsdaten geht nicht hervor, was das Probetraining umfasst und in welchen Kalender die Buchungen eingetragen werden."
+      },
+      {
+        "id": "tracking",
+        "titel": "Tracking bis zur Buchung",
+        "zustand": "zu_erstellen",
+        "detail": "Ereignis „Termin gebucht“ serverseitig senden, sobald die Zugänge da sind.",
+        "teile": [
+          {
+            "titel": "Meta Conversions API",
+            "zustand": "zu_erstellen",
+            "detail": "Ereignis „Termin gebucht“"
+          },
+          {
+            "titel": "Google serverseitig",
+            "zustand": "zu_erstellen",
+            "detail": "Conversion „Termin gebucht“"
+          }
+        ]
+      },
+      {
+        "id": "buchungsseite",
+        "titel": "Buchungsseite für das Probetraining",
+        "zustand": "vorbereitet",
+        "detail": "Entwurf steht. Geht erst online, wenn Angebot und Kalender geklärt sind."
+      },
+      {
+        "id": "anzeigen",
+        "titel": "Anzeigenentwürfe",
+        "zustand": "zu_erstellen",
+        "detail": "Entwurf 1 von 4 ist fertig und zur Freigabe vorgemerkt. 3 weitere fehlen noch."
+      },
+      {
+        "id": "hwg",
+        "titel": "Heilmittelwerbegesetz",
+        "zustand": "entfaellt",
+        "detail": "Fitnessstudio, keine Heilbehandlung beworben."
+      },
+      {
+        "id": "wachstumsplan",
+        "titel": "Wachstumsplan",
+        "zustand": "zu_erstellen",
+        "detail": "Dafür fehlen noch Angebot, Kalender und die ersten Buchungsdaten."
+      },
+      {
+        "id": "golive",
+        "titel": "Go-live",
+        "zustand": "gesperrt",
+        "detail": "Erst möglich, wenn die Inhalte freigegeben sind, die Zugänge vorliegen und das Tracking eingerichtet ist."
+      }
+    ],
+    "anzeigen": [
+      {
+        "nr": 1,
+        "zustand": "zur_freigabe",
+        "thema": "Einstieg nach einer Pause",
+        "anzeige": {
+          "titel": "Dein Probetraining in Plagwitz",
+          "text": "Training mit Plan, auch nach einer langen Pause. Beim Probetraining im Studio Brückwerk findest du mit einem Coach heraus, welches Training zu dir passt.",
+          "knopf": "Probetraining buchen"
+        },
+        "vorgangId": "zlg_bw_0001/plg/anzeige-1"
+      },
+      {
+        "nr": 2,
+        "zustand": "zu_erstellen",
+        "thema": "Training in kleinen Gruppen"
+      },
+      {
+        "nr": 3,
+        "zustand": "zu_erstellen",
+        "thema": "Kraft für den Alltag"
+      },
+      {
+        "nr": 4,
+        "zustand": "zu_erstellen",
+        "thema": "Erste Schritte an der Langhantel"
+      }
+    ],
+    "buchungsseite": {
+      "titel": "Probetraining buchen",
+      "untertitel": "Studio Brückwerk in Plagwitz",
+      "felder": [
+        "Vorname",
+        "E-Mail",
+        "Telefon",
+        "Wunschtag"
+      ],
+      "knopf": "Probetraining buchen"
+    }
+  },
+  {
+    "id": "zlg_bw_0001/ghl",
+    "zahlungId": "zlg_bw_0001",
+    "kunde": {
+      "id": "K-048",
+      "name": "Studio Brückwerk",
+      "branche": "fitnessstudio"
+    },
+    "paket": {
+      "name": "Beispielpaket",
+      "anzeigenJeStandort": 4
+    },
+    "standort": {
+      "id": "ghl",
+      "name": "Gohlis",
+      "stadt": "Leipzig",
+      "bezirk": "Gohlis",
+      "ortsangabe": "in Gohlis"
+    },
+    "register": {
+      "anrede": "du",
+      "angebot": "Probetraining",
+      "artikel": "das",
+      "artikelAkk": "das",
+      "knopf": "Probetraining buchen"
+    },
+    "schritte": [
+      {
+        "id": "zahlung",
+        "titel": "Zahlung",
+        "zustand": "geprueft",
+        "detail": "Bestätigt und genau einmal verarbeitet."
+      },
+      {
+        "id": "gebietsschutz",
+        "titel": "Gebietsschutz",
+        "zustand": "geprueft",
+        "detail": "Kein anderes Fitnessstudio unter den Kunden in Leipzig-Gohlis."
+      },
+      {
+        "id": "zugaenge",
+        "titel": "Zugänge mit minimalen Rechten",
+        "zustand": "fehlt_noch",
+        "detail": "Benötigte Zugänge erfasst. Der Kunde muss sie noch einrichten.",
+        "teile": [
+          {
+            "titel": "Meta-Werbekonto",
+            "zustand": "fehlt_noch",
+            "detail": "Kampagnen verwalten, keine Zahlungs- oder Adminrechte"
+          },
+          {
+            "titel": "Google Ads",
+            "zustand": "fehlt_noch",
+            "detail": "Standardzugriff ohne Nutzerverwaltung"
+          },
+          {
+            "titel": "Website-Statistik",
+            "zustand": "fehlt_noch",
+            "detail": "nur lesen"
+          },
+          {
+            "titel": "Buchungssystem",
+            "zustand": "fehlt_noch",
+            "detail": "Termine lesen"
+          }
+        ]
+      },
+      {
+        "id": "angebot",
+        "titel": "Angebot und Kalender",
+        "zustand": "fehlt_noch",
+        "detail": "Aus den Zahlungsdaten geht nicht hervor, was das Probetraining umfasst und in welchen Kalender die Buchungen eingetragen werden."
+      },
+      {
+        "id": "tracking",
+        "titel": "Tracking bis zur Buchung",
+        "zustand": "zu_erstellen",
+        "detail": "Ereignis „Termin gebucht“ serverseitig senden, sobald die Zugänge da sind.",
+        "teile": [
+          {
+            "titel": "Meta Conversions API",
+            "zustand": "zu_erstellen",
+            "detail": "Ereignis „Termin gebucht“"
+          },
+          {
+            "titel": "Google serverseitig",
+            "zustand": "zu_erstellen",
+            "detail": "Conversion „Termin gebucht“"
+          }
+        ]
+      },
+      {
+        "id": "buchungsseite",
+        "titel": "Buchungsseite für das Probetraining",
+        "zustand": "vorbereitet",
+        "detail": "Entwurf steht. Geht erst online, wenn Angebot und Kalender geklärt sind."
+      },
+      {
+        "id": "anzeigen",
+        "titel": "Anzeigenentwürfe",
+        "zustand": "zu_erstellen",
+        "detail": "Entwurf 1 von 4 ist fertig und zur Freigabe vorgemerkt. 3 weitere fehlen noch."
+      },
+      {
+        "id": "hwg",
+        "titel": "Heilmittelwerbegesetz",
+        "zustand": "entfaellt",
+        "detail": "Fitnessstudio, keine Heilbehandlung beworben."
+      },
+      {
+        "id": "wachstumsplan",
+        "titel": "Wachstumsplan",
+        "zustand": "zu_erstellen",
+        "detail": "Dafür fehlen noch Angebot, Kalender und die ersten Buchungsdaten."
+      },
+      {
+        "id": "golive",
+        "titel": "Go-live",
+        "zustand": "gesperrt",
+        "detail": "Erst möglich, wenn die Inhalte freigegeben sind, die Zugänge vorliegen und das Tracking eingerichtet ist."
+      }
+    ],
+    "anzeigen": [
+      {
+        "nr": 1,
+        "zustand": "zur_freigabe",
+        "thema": "Einstieg nach einer Pause",
+        "anzeige": {
+          "titel": "Dein Probetraining in Gohlis",
+          "text": "Training mit Plan, auch nach einer langen Pause. Beim Probetraining im Studio Brückwerk findest du mit einem Coach heraus, welches Training zu dir passt.",
+          "knopf": "Probetraining buchen"
+        },
+        "vorgangId": "zlg_bw_0001/ghl/anzeige-1"
+      },
+      {
+        "nr": 2,
+        "zustand": "zu_erstellen",
+        "thema": "Training in kleinen Gruppen"
+      },
+      {
+        "nr": 3,
+        "zustand": "zu_erstellen",
+        "thema": "Kraft für den Alltag"
+      },
+      {
+        "nr": 4,
+        "zustand": "zu_erstellen",
+        "thema": "Erste Schritte an der Langhantel"
+      }
+    ],
+    "buchungsseite": {
+      "titel": "Probetraining buchen",
+      "untertitel": "Studio Brückwerk in Gohlis",
+      "felder": [
+        "Vorname",
+        "E-Mail",
+        "Telefon",
+        "Wunschtag"
+      ],
+      "knopf": "Probetraining buchen"
+    }
+  }
+]
