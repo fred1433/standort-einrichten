@@ -76,10 +76,21 @@ export function zielFuer(kundeId: string, standortId: string): string {
   return `werbekonto:${kundeId}/${standortId}`;
 }
 
+/** Kennungen werden zu Ordner- und Dateinamen: nur Buchstaben, Ziffern, „_“ und „-“. */
+const KENNUNG = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
+
+/** Ort für den Vergleich: ohne Ränder, Groß- und Kleinschreibung und doppelte Leerzeichen. */
+export function ortsschluessel(ort: string): string {
+  return String(ort ?? '').normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('de-DE');
+}
+
 function pruefeZahlung(z: Zahlung): string | null {
   if (!z || typeof z.id !== 'string' || !z.id) return 'Zahlung ohne Kennung.';
+  if (!KENNUNG.test(z.id)) return 'Zahlungskennung enthält unzulässige Zeichen.';
   if (!z.kunde || !z.kunde.id || !REGISTER[z.kunde.branche]) return 'Kunde oder Branche fehlt oder ist unbekannt.';
   if (!Array.isArray(z.standorte) || z.standorte.length === 0) return 'Zahlung nennt keinen Standort.';
+  if (z.standorte.some((s) => typeof s?.id !== 'string' || !KENNUNG.test(s.id))) return 'Standort-Kennung fehlt oder enthält unzulässige Zeichen.';
+  if (z.standorte.some((s) => !ortsschluessel(s.stadt) || !ortsschluessel(s.bezirk))) return 'Standort ohne Stadt oder Bezirk.';
   const ids = new Set(z.standorte.map((s) => s.id));
   if (ids.size !== z.standorte.length) return 'Standort-Kennungen sind nicht eindeutig.';
   const n = z.paket?.anzeigenJeStandort;
@@ -102,7 +113,8 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
   const konflikte: { standortId: string; kundeId: string }[] = [];
   for (const s of z.standorte) {
     for (const b of bestand) {
-      if (b.kundeId !== z.kunde.id && b.branche === z.kunde.branche && b.stadt === s.stadt && b.bezirk === s.bezirk) {
+      if (b.kundeId !== z.kunde.id && b.branche === z.kunde.branche
+        && ortsschluessel(b.stadt) === ortsschluessel(s.stadt) && ortsschluessel(b.bezirk) === ortsschluessel(s.bezirk)) {
         konflikte.push({ standortId: s.id, kundeId: b.kundeId });
       }
     }

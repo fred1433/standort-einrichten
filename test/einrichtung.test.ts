@@ -58,6 +58,27 @@ describe('Einrichtung aus einer Zahlung', () => {
     expect(sp.alsObjekt()).toEqual({});
   });
 
+  it('Gebietsschutz greift auch bei anderer Schreibweise von Stadt und Bezirk', () => {
+    const z = zahlung('brueckwerk-connewitz');
+    for (const [stadt, bezirk] of [['LEIPZIG', 'Connewitz'], ['Leipzig', 'Connewitz '], [' leipzig', 'CONNEWITZ']]) {
+      const e = einrichten({ ...z, standorte: [{ ...z.standorte[0], stadt, bezirk }] }, bestand(), new Vorgangsspeicher());
+      expect(e.art, `${stadt}|${bezirk}`).toBe('gestoppt');
+    }
+  });
+
+  it('Kennungen, die als Pfad wirken könnten, werden abgewiesen', () => {
+    const z = zahlung('brueckwerk');
+    const sp = new Vorgangsspeicher();
+    for (const id of ['../../ausserhalb', 'a/b', '..', '', ' zlg']) {
+      expect(einrichten({ ...z, id }, bestand(), sp).art, `Zahlung ${JSON.stringify(id)}`).toBe('ungueltig');
+    }
+    for (const id of ['x/../../../ueberschrieben', '..', 'plg/..', '']) {
+      const standorte = [{ ...z.standorte[0], id }];
+      expect(einrichten({ ...z, standorte }, bestand(), sp).art, `Standort ${JSON.stringify(id)}`).toBe('ungueltig');
+    }
+    expect(sp.alsObjekt()).toEqual({});
+  });
+
   it('andere Branche im selben Bezirk ist kein Konflikt', () => {
     // K-019 ist eine Hautarztpraxis in Plagwitz, das Studio darf trotzdem.
     expect(einrichten(zahlung('brueckwerk'), bestand(), new Vorgangsspeicher()).art).toBe('angelegt');

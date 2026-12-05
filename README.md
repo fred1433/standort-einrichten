@@ -34,7 +34,9 @@ npm run ausfuehren -- zlg_bw_0001/plg/anzeige-1
 - `src/freigabe.ts`: Die Freigabe ist an Kunden, Standort, Aktion, Ziel und den SHA-256-Hash des Inhalts gebunden.
 - `src/connector.ts`: prüft die Freigabe selbst, berechnet den Hash des Inhalts selbst und verbraucht die Freigabe.
 - `.claude/hooks/ausgang-sperre.mjs`: `PreToolUse`-Hook, erlaubt dem Agenten nur Lesen,
-  `npm run einrichten` und `npm run bericht`.
+  `npm run einrichten -- …` und `npm run bericht -- …` (keine npm-Optionen vor `--`).
+- `src/einrichtung.ts`, `src/cli.ts`: Kennungen werden vor jedem Dateizugriff geprüft; der Vermerk
+  „verarbeitet“ wird erst nach den Dossiers geschrieben.
 - `.claude/settings.json`: dieselben Grenzen als Berechtigungen.
 
 ## Aufzeichnung

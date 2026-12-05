@@ -1,7 +1,7 @@
 // Kommandozeile. Agenten dürfen nur `einrichten` und `bericht` aufrufen (siehe .claude/settings.json
 // und .claude/hooks/ausgang-sperre.mjs). `freigeben` und `ausfuehren` sind für Menschen.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, resolve, isAbsolute } from 'node:path';
 import { alsMarkdown, berichtErstellen, type KalenderDaten, type MetaDaten } from './bericht';
 import { SimulierterConnector, type Ausfuehrung } from './connector';
 import { einrichten, Vorgangsspeicher } from './einrichtung';
@@ -23,6 +23,13 @@ function lesen<T>(datei: string, ersatz?: T): T {
 function schreiben(datei: string, wert: unknown) {
   mkdirSync(join(datei, '..'), { recursive: true });
   writeFileSync(datei, typeof wert === 'string' ? wert : JSON.stringify(wert, null, 2) + '\n');
+}
+/** Ordner eines Laufs; bricht ab, wenn er außerhalb von LAEUFE läge. */
+function laufordner(name: string): string {
+  const ordner = join(LAEUFE, name);
+  const rel = relative(resolve(LAEUFE), resolve(ordner));
+  if (!rel || rel.startsWith('..') || isAbsolute(rel)) throw new Error(`Unzulässiger Ordnername: ${name}`);
+  return ordner;
 }
 function option(args: string[], name: string): string | undefined {
   const i = args.indexOf(`--${name}`);
@@ -66,11 +73,13 @@ const befehle: Record<string, (args: string[]) => number> = {
       console.log(`Zahlung ${zahlung.id} wurde schon verarbeitet. Nichts neu angelegt (${e.dossiers.length} Dossiers vorhanden).`);
       return 0;
     }
-    schreiben(join(ZUSTAND, 'verarbeitet.json'), speicher.alsObjekt());
-    const ordner = join(LAEUFE, zahlung.id);
+    // Erst die Ergebnisse, dann der Vermerk „verarbeitet“: scheitert das Schreiben,
+    // bleibt die Zahlung offen und ein zweiter Aufruf legt alles an.
+    const ordner = laufordner(zahlung.id);
     schreiben(join(ordner, 'dossiers.json'), e.dossiers);
     schreiben(join(ordner, 'vorgemerkt.json'), e.vorgemerkt);
     for (const d of e.dossiers) schreiben(join(ordner, `dossier-${d.standort.id}.md`), dossierMarkdown(d));
+    schreiben(join(ZUSTAND, 'verarbeitet.json'), speicher.alsObjekt());
     console.log(`${e.dossiers.length} ${e.dossiers.length === 1 ? 'Dossier' : 'Dossiers'} angelegt in ${ordner}/`);
     for (const d of e.dossiers) {
       const offen = d.schritte.filter((s) => s.zustand === 'fehlt_noch').map((s) => s.id);
@@ -86,7 +95,7 @@ const befehle: Record<string, (args: string[]) => number> = {
     if (!kundeId || !kwText) { console.error('Aufruf: npm run bericht -- --kunde K-048 --kw 2026-W48 [--empfehlung id1,id2]'); return 1; }
     const kunden = lesen<Record<string, { name: string; standorte: { id: string; name: string }[]; meta: string; kalender: string }>>('daten/kunden.json');
     const k = kunden[kundeId];
-    if (!k || typeof k !== 'object') { console.error(`Unbekannter Kunde: ${kundeId}`); return 1; }
+    if (!Object.hasOwn(kunden, kundeId) || !k || typeof k !== 'object') { console.error(`Unbekannter Kunde: ${kundeId}`); return 1; }
     const empf = option(args, 'empfehlung');
     const b = berichtErstellen({
       kunde: { id: kundeId, name: k.name }, standorte: k.standorte,

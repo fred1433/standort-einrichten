@@ -1,11 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ordner = mkdtempSync(join(tmpdir(), 'standort-'));
-const cli = (...args: string[]) => spawnSync('npx', ['tsx', 'src/cli.ts', ...args], { encoding: 'utf8', env: { ...process.env, STANDORT_LAEUFE: ordner } });
+const cliIn = (laeufe: string, ...args: string[]) => spawnSync('npx', ['tsx', 'src/cli.ts', ...args], { encoding: 'utf8', env: { ...process.env, STANDORT_LAEUFE: laeufe } });
+const cli = (...args: string[]) => cliIn(ordner, ...args);
 const V = 'zlg_bw_0001/plg/anzeige-1';
 
 describe('Kommandozeile', () => {
@@ -35,5 +36,34 @@ describe('Kommandozeile', () => {
   it('Bericht mit und ohne gültige Empfehlung', () => {
     expect(cli('bericht', '--kunde', 'K-048', '--kw', '2026-W48', '--empfehlung', 'zuordnung_pruefen:ghl').status).toBe(0);
     expect(cli('bericht', '--kunde', 'K-048', '--kw', '2026-W48', '--empfehlung', 'alles_live').stderr).toContain('Unbekannte Empfehlung');
+  });
+
+  it('scheitert das Schreiben, bleibt die Zahlung offen; der zweite Aufruf legt alles an', () => {
+    const laeufe = mkdtempSync(join(tmpdir(), 'standort-'));
+    // Eine Datei an der Stelle des Laufordners lässt das Schreiben der Dossiers scheitern.
+    writeFileSync(join(laeufe, 'zlg_bw_0001'), 'blockiert');
+    const erst = cliIn(laeufe, 'einrichten', 'daten/zahlungen/brueckwerk.json');
+    expect(erst.status).toBe(1);
+    const vermerk = join(laeufe, 'zustand', 'verarbeitet.json');
+    expect(existsSync(vermerk) ? Object.keys(JSON.parse(readFileSync(vermerk, 'utf8'))) : []).not.toContain('zlg_bw_0001');
+    rmSync(join(laeufe, 'zlg_bw_0001'));
+    const zweit = cliIn(laeufe, 'einrichten', 'daten/zahlungen/brueckwerk.json');
+    expect(zweit.status).toBe(0);
+    expect(zweit.stdout).toContain('angelegt');
+    expect(existsSync(join(laeufe, 'zlg_bw_0001', 'vorgemerkt.json'))).toBe(true);
+    expect(cliIn(laeufe, 'freigeben', V, '--person', 'Test').status).toBe(0);
+  });
+
+  it('eine Zahlungskennung mit Pfadanteilen schreibt nichts außerhalb der Läufe', () => {
+    const wurzel = mkdtempSync(join(tmpdir(), 'standort-'));
+    const laeufe = join(wurzel, 'laeufe');
+    mkdirSync(laeufe);
+    const z = JSON.parse(readFileSync('daten/zahlungen/brueckwerk.json', 'utf8'));
+    const datei = join(wurzel, 'zahlung.json');
+    writeFileSync(datei, JSON.stringify({ ...z, id: '../ausserhalb' }));
+    const r = cliIn(laeufe, 'einrichten', datei);
+    expect(r.status).toBe(2);
+    expect(r.stdout).toContain('unzulässige Zeichen');
+    expect(existsSync(join(wurzel, 'ausserhalb'))).toBe(false);
   });
 });

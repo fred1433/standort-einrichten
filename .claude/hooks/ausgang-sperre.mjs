@@ -12,8 +12,10 @@ process.stdin.on('end', () => {
   if (ERLAUBT.has(tool)) process.exit(0);
   if (tool === 'Bash') {
     const cmd = String(e?.tool_input?.command ?? '').trim();
-    if (/^npm run (einrichten|bericht)( |$)/.test(cmd) && !/[;&|`$<>\\\n]/.test(cmd)) process.exit(0);
-    sperren(`Befehl nicht erlaubt: ${cmd}. Erlaubt sind nur „npm run einrichten“ und „npm run bericht“.`);
+    // Nur die zwei Skripte, Argumente erst nach „--“: so erreicht keine npm-Option
+    // (etwa --prefix, das ein anderes package.json ausführt) npm selbst.
+    if (/^npm run (einrichten|bericht)( -- [^\n]*)?$/.test(cmd) && !/[;&|`$<>\\\n\r]/.test(cmd)) process.exit(0);
+    sperren(`Befehl nicht erlaubt: ${cmd}. Erlaubt sind nur „npm run einrichten -- …“ und „npm run bericht -- …“.`);
   }
   sperren(`Werkzeug ${tool} ist für diesen Agenten gesperrt. Er liest und merkt vor; freigeben und ausführen dürfen nur Menschen.`);
 });
