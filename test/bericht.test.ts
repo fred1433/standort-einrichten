@@ -155,7 +155,7 @@ describe('Herkunft der Kennzahlen', () => {
     const anteil = kennungen(b, 'plg.anteil');
     for (const k of [...zug, ...kennungen(b, 'plg.gebucht')]) expect(anteil).toContain(k);
     expect(new Set(anteil).size).toBe(anteil.length);
-    expect(kennungen(b, 'plg.kostenDelta')).toEqual([...kennungen(b, 'plg.kosten'), ...kennungen(b, 'plg.kostenMedian')]);
+    expect(kennungen(b, 'plg.kostenDelta')).toEqual([...kennungen(b, 'plg.kostenMedian'), ...kennungen(b, 'plg.kosten')]);
   });
 
   it('die Stornierung ist in jeder Liste als storniert markiert', () => {

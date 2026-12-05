@@ -66,6 +66,35 @@ describe('Einrichtung aus einer Zahlung', () => {
     }
   });
 
+  const gegenK012 = (bezirk: string, stadt = 'Leipzig') => {
+    const z = zahlung('brueckwerk-connewitz');
+    return einrichten({ ...z, standorte: [{ ...z.standorte[0], stadt, bezirk }] }, bestand(), new Vorgangsspeicher()).art;
+  };
+
+  it('Gebietsschutz: Vollbreit- und Kompatibilitätszeichen zählen wie normale (NFKC)', () => {
+    expect(gegenK012('\uFF23onnewitz')).toBe('gestoppt'); // Ｃonnewitz
+    expect(gegenK012('Connewitz', '\uFF2Ceipzig')).toBe('gestoppt'); // Ｌeipzig
+  });
+
+  it('Gebietsschutz: unsichtbare Zeichen werden entfernt', () => {
+    for (const z of ['\u200B', '\u00AD', '\u200D', '\u2060', '\uFEFF']) {
+      expect(gegenK012(`Connewitz${z}`), JSON.stringify(z)).toBe('gestoppt');
+      expect(gegenK012(`Conne${z}witz`), JSON.stringify(z)).toBe('gestoppt');
+    }
+  });
+
+  it('Gebietsschutz: Satzzeichen am Ende zählen nicht', () => {
+    for (const b of ['connewitz.', 'Connewitz,', 'Connewitz !', '„Connewitz“']) expect(gegenK012(b), b).toBe('gestoppt');
+  });
+
+  it('Gebietsschutz: Bezirk mit dem Namen der Stadt davor', () => {
+    for (const b of ['Leipzig-Connewitz', 'leipzig connewitz', 'Leipzig \u2013 Connewitz', 'Leipzig/Connewitz']) expect(gegenK012(b), b).toBe('gestoppt');
+    expect(gegenK012('Leipzig-Gohlis')).toBe('angelegt'); // anderer Bezirk bleibt frei
+    const z = zahlung('brueckwerk-connewitz');
+    const e = einrichten({ ...z, standorte: [{ ...z.standorte[0], bezirk: 'Leipzig-Connewitz' }] }, bestand(), new Vorgangsspeicher());
+    expect(e.art === 'gestoppt' && e.grund).toContain('In Leipzig-Connewitz ist');
+  });
+
   it('Kennungen, die als Pfad wirken könnten, werden abgewiesen', () => {
     const z = zahlung('brueckwerk');
     const sp = new Vorgangsspeicher();

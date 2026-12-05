@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Claude-Code-Skill: Einrichtung eines neuen Standorts aus einer Beispielzahlung, Wochenbericht aus Beispieldaten, Freigabe im Code. Nur fiktive Daten.",
+  "description": "Claude-Code-Skill: Einrichtung eines neuen Standorts aus einer Zahlung, Wochenbericht aus Meta- und Kalenderdaten, Freigabe im Code. Nur fiktive Daten.",
   "scripts": {
     "einrichten": "tsx src/cli.ts einrichten",
     "bericht": "tsx src/cli.ts bericht",

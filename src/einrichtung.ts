@@ -79,9 +79,34 @@ export function zielFuer(kundeId: string, standortId: string): string {
 /** Kennungen werden zu Ordner- und Dateinamen: nur Buchstaben, Ziffern, „_“ und „-“. */
 const KENNUNG = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
-/** Ort für den Vergleich: ohne Ränder, Groß- und Kleinschreibung und doppelte Leerzeichen. */
+/** Ort für den Vergleich: Unicode-Kompatibilitätsform (NFKC), ohne unsichtbare Zeichen
+ *  (z. B. U+200B, U+00AD), ohne Satzzeichen an den Rändern, ohne Groß- und Kleinschreibung,
+ *  Bindestriche vereinheitlicht, Leerzeichen zusammengefasst. */
 export function ortsschluessel(ort: string): string {
-  return String(ort ?? '').normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('de-DE');
+  return String(ort ?? '')
+    .normalize('NFKC')
+    .replace(/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu, '')
+    .replace(/\p{Pd}/gu, '-')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, '')
+    .toLocaleLowerCase('de-DE');
+}
+
+/** Bezirk für den Vergleich; „Leipzig-Connewitz“ oder „Leipzig Connewitz“ in Leipzig zählt als „Connewitz“. */
+export function bezirksschluessel(stadt: string, bezirk: string): string {
+  const s = ortsschluessel(stadt);
+  const b = ortsschluessel(bezirk);
+  if (s && b.startsWith(s)) {
+    const rest = b.slice(s.length);
+    const ohne = rest.replace(/^[\s\-/,]+/u, '');
+    if (ohne && ohne !== rest) return ohne;
+  }
+  return b;
+}
+
+/** Anzeigename „Stadt-Bezirk“, ohne die Stadt doppelt zu nennen, wenn sie schon im Bezirk steht. */
+function ortsname(s: Standort): string {
+  return bezirksschluessel(s.stadt, s.bezirk) === ortsschluessel(s.bezirk) ? `${s.stadt}-${s.bezirk}` : s.bezirk.trim();
 }
 
 function pruefeZahlung(z: Zahlung): string | null {
@@ -90,7 +115,7 @@ function pruefeZahlung(z: Zahlung): string | null {
   if (!z.kunde || !z.kunde.id || !REGISTER[z.kunde.branche]) return 'Kunde oder Branche fehlt oder ist unbekannt.';
   if (!Array.isArray(z.standorte) || z.standorte.length === 0) return 'Zahlung nennt keinen Standort.';
   if (z.standorte.some((s) => typeof s?.id !== 'string' || !KENNUNG.test(s.id))) return 'Standort-Kennung fehlt oder enthält unzulässige Zeichen.';
-  if (z.standorte.some((s) => !ortsschluessel(s.stadt) || !ortsschluessel(s.bezirk))) return 'Standort ohne Stadt oder Bezirk.';
+  if (z.standorte.some((s) => !ortsschluessel(s.stadt) || !bezirksschluessel(s.stadt, s.bezirk))) return 'Standort ohne Stadt oder Bezirk.';
   const ids = new Set(z.standorte.map((s) => s.id));
   if (ids.size !== z.standorte.length) return 'Standort-Kennungen sind nicht eindeutig.';
   const n = z.paket?.anzeigenJeStandort;
@@ -114,7 +139,7 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
   for (const s of z.standorte) {
     for (const b of bestand) {
       if (b.kundeId !== z.kunde.id && b.branche === z.kunde.branche
-        && ortsschluessel(b.stadt) === ortsschluessel(s.stadt) && ortsschluessel(b.bezirk) === ortsschluessel(s.bezirk)) {
+        && ortsschluessel(b.stadt) === ortsschluessel(s.stadt) && bezirksschluessel(b.stadt, b.bezirk) === bezirksschluessel(s.stadt, s.bezirk)) {
         konflikte.push({ standortId: s.id, kundeId: b.kundeId });
       }
     }
@@ -122,7 +147,7 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
   if (konflikte.length) {
     const saetze = konflikte.map((k) => {
       const s = z.standorte.find((x) => x.id === k.standortId)!;
-      return `In ${s.stadt}-${s.bezirk} ist bereits ${BETRIEB[z.kunde.branche].einer} Kunde (${k.kundeId}).`;
+      return `In ${ortsname(s)} ist bereits ${BETRIEB[z.kunde.branche].einer} Kunde (${k.kundeId}).`;
     }).join(' ');
     return {
       art: 'gestoppt',
@@ -176,7 +201,7 @@ export function einrichten(z: Zahlung, bestand: BestandsKunde[], speicher: Vorga
       },
       {
         id: 'gebietsschutz', titel: 'Gebietsschutz', zustand: 'geprueft',
-        detail: `${BETRIEB[z.kunde.branche].keinAnderer} unter den Kunden in ${s.stadt}-${s.bezirk}.`,
+        detail: `${BETRIEB[z.kunde.branche].keinAnderer} unter den Kunden in ${ortsname(s)}.`,
       },
       {
         id: 'zugaenge', titel: 'Zugänge mit minimalen Rechten', zustand: 'fehlt_noch',

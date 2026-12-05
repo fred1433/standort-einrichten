@@ -70,7 +70,7 @@ const befehle: Record<string, (args: string[]) => number> = {
       return e.art === 'ignoriert' ? 0 : 2;
     }
     if (e.art === 'bereits_verarbeitet') {
-      console.log(`Zahlung ${zahlung.id} wurde schon verarbeitet. Nichts neu angelegt (${e.dossiers.length} Dossiers vorhanden).`);
+      console.log(`Zahlung ${zahlung.id} wurde schon verarbeitet. Nichts neu angelegt (${e.dossiers.length} ${e.dossiers.length === 1 ? 'Dossier' : 'Dossiers'} vorhanden).`);
       return 0;
     }
     // Erst die Ergebnisse, dann der Vermerk „verarbeitet“: scheitert das Schreiben,

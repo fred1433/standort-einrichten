@@ -1,4 +1,4 @@
-// Wochenbericht aus Beispieldaten von Meta und Kalender. Jede Zahl im Text ist eine Metrik,
+// Wochenbericht aus Meta- und Kalenderdaten. Jede Zahl im Text ist eine Metrik,
 // die hier berechnet wird und ihre Quellzeilen mitbringt. Kein Modell schreibt Zahlen.
 import { anzahl, datumKurz, delta, euro, prozent, tagKurz } from './format';
 import { BERLIN, isoWoche, kwBerlin, kwSchluessel, lokalesDatum, lokalZuMs, tageDer, vorwoche, type Kw } from './zeit';
@@ -239,7 +239,7 @@ export function berichtErstellen(e: BerichtEingabe): Bericht {
       neu({ id: id('kostenMedian'), label: 'Kosten pro zugeordneter Buchung, Median der Vorwochen', art: 'euro', wert: kostenMedian, rechnung: `Median von ${kostenV.map(euro).join(', ')}`, quellen: vorQ(kostenV.map(euro)) });
       if (zuverlaessig && kosten !== null && anteilMedian >= 0.5) {
         const d = (kosten - kostenMedian) / kostenMedian;
-        neu({ id: id('kostenDelta'), label: 'Abweichung der Kosten pro zugeordneter Buchung', art: 'delta', wert: d, rechnung: `(${euro(kosten)} − ${euro(kostenMedian)}) ÷ ${euro(kostenMedian)} = ${delta(d)}`, quellen: [...metriken[id('kosten')].quellen, ...metriken[id('kostenMedian')].quellen] });
+        neu({ id: id('kostenDelta'), label: 'Abweichung der Kosten pro zugeordneter Buchung', art: 'delta', wert: d, rechnung: `(${euro(kosten)} − ${euro(kostenMedian)}) ÷ ${euro(kostenMedian)} = ${delta(d)}`, quellen: [...metriken[id('kostenMedian')].quellen, ...metriken[id('kosten')].quellen] });
         kostenAlarm = Math.abs(d) >= SCHWELLE;
       }
     }
@@ -266,9 +266,9 @@ export function berichtErstellen(e: BerichtEingabe): Bericht {
       satz.push(['Kosten pro zugeordneter Buchung: nicht aussagekräftig, solange nur ', m(id('zugeordnet')), ' von ', m(id('gebucht')), ` ${plural(gebucht, 'Buchung', 'Buchungen')} einer Anzeige zugeordnet `, zug === 1 || gebucht === 1 ? 'ist' : 'sind', '. Attribution prüfen.']);
     }
     if (k.termine.length) {
-      satz.push(['Gekommen: ', m(id('gekommen')), ' von ', m(id('termine')), ` ${plural(k.termine.length, 'Termin', 'Terminen')} dieser Woche ${k.gekommen.length === 1 ? 'wurde' : 'wurden'} wahrgenommen. Abgeschlossen: nicht in den Beispieldaten.`]);
+      satz.push(['Gekommen: ', m(id('gekommen')), ' von ', m(id('termine')), ` ${plural(k.termine.length, 'Termin', 'Terminen')} dieser Woche ${k.gekommen.length === 1 ? 'wurde' : 'wurden'} wahrgenommen.`]);
     } else {
-      satz.push(['Gekommen: keine Termine in dieser Woche. Abgeschlossen: nicht in den Beispieldaten.']);
+      satz.push(['Gekommen: keine Termine in dieser Woche.']);
     }
     abschnitte.push({ id: `standort.${s.id}`, titel: s.name, saetze: satz });
 
