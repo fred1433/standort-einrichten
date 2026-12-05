@@ -1,0 +1,25 @@
+{
+  "name": "standort-einrichten",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude-Code-Skill: Einrichtung eines neuen Standorts aus einer Beispielzahlung, Wochenbericht aus Beispieldaten, Freigabe im Code. Nur fiktive Daten.",
+  "scripts": {
+    "einrichten": "tsx src/cli.ts einrichten",
+    "bericht": "tsx src/cli.ts bericht",
+    "freigeben": "tsx src/cli.ts freigeben",
+    "ausfuehren": "tsx src/cli.ts ausfuehren",
+    "szenario": "tsx src/cli.ts szenario",
+    "beispieldaten": "tsx scripts/beispieldaten.ts",
+    "browser": "esbuild src/browser.ts --bundle --format=iife --global-name=Freigabe --outfile=dist/freigabe.browser.js",
+    "typen": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

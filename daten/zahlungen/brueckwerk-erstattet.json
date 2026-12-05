@@ -1,0 +1,9 @@
+{
+  "id": "zlg_bw_0004",
+  "status": "erstattet",
+  "kunde": { "id": "K-048", "name": "Studio Brückwerk", "branche": "fitnessstudio" },
+  "paket": { "name": "Beispielpaket", "anzeigenJeStandort": 4 },
+  "standorte": [
+    { "id": "plg", "name": "Plagwitz", "stadt": "Leipzig", "bezirk": "Plagwitz", "ortsangabe": "in Plagwitz" }
+  ]
+}

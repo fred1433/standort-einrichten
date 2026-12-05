@@ -1,0 +1,9 @@
+{
+  "id": "zlg_lq_0001",
+  "status": "bezahlt",
+  "kunde": { "id": "K-051", "name": "Hautpraxis Lindenquell", "branche": "hautarztpraxis" },
+  "paket": { "name": "Beispielpaket", "anzeigenJeStandort": 3 },
+  "standorte": [
+    { "id": "whr", "name": "Wiehre", "stadt": "Freiburg", "bezirk": "Wiehre", "ortsangabe": "in der Wiehre" }
+  ]
+}

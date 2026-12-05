@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run einrichten:*)",
+      "Bash(npm run bericht:*)",
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(npm run freigeben:*)",
+      "Bash(npm run ausfuehren:*)",
+      "Write",
+      "Edit",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/ausgang-sperre.mjs\"" }
+        ]
+      }
+    ]
+  }
+}

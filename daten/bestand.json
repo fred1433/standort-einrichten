@@ -1,0 +1,8 @@
+{
+  "hinweis": "Fiktive Bestandskunden für den Gebietsschutz",
+  "kunden": [
+    { "kundeId": "K-012", "branche": "fitnessstudio", "stadt": "Leipzig", "bezirk": "Connewitz" },
+    { "kundeId": "K-019", "branche": "hautarztpraxis", "stadt": "Leipzig", "bezirk": "Plagwitz" },
+    { "kundeId": "K-027", "branche": "fitnessstudio", "stadt": "Freiburg", "bezirk": "Wiehre" }
+  ]
+}

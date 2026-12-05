@@ -1,0 +1,26 @@
+[
+  {
+    "vorgangId": "zlg_bw_0001/plg/anzeige-1",
+    "kundeId": "K-048",
+    "standortId": "plg",
+    "aktion": "anzeige.veroeffentlichen",
+    "ziel": "werbekonto:K-048/plg",
+    "inhalt": {
+      "titel": "Dein Probetraining in Plagwitz",
+      "text": "Training mit Plan, auch nach einer langen Pause. Beim Probetraining im Studio Brückwerk findest du mit einem Coach heraus, welches Training zu dir passt.",
+      "knopf": "Probetraining buchen"
+    }
+  },
+  {
+    "vorgangId": "zlg_bw_0001/ghl/anzeige-1",
+    "kundeId": "K-048",
+    "standortId": "ghl",
+    "aktion": "anzeige.veroeffentlichen",
+    "ziel": "werbekonto:K-048/ghl",
+    "inhalt": {
+      "titel": "Dein Probetraining in Gohlis",
+      "text": "Training mit Plan, auch nach einer langen Pause. Beim Probetraining im Studio Brückwerk findest du mit einem Coach heraus, welches Training zu dir passt.",
+      "knopf": "Probetraining buchen"
+    }
+  }
+]

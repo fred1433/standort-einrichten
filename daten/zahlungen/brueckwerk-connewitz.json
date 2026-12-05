@@ -1,0 +1,9 @@
+{
+  "id": "zlg_bw_0003",
+  "status": "bezahlt",
+  "kunde": { "id": "K-048", "name": "Studio Brückwerk", "branche": "fitnessstudio" },
+  "paket": { "name": "Beispielpaket", "anzeigenJeStandort": 4 },
+  "standorte": [
+    { "id": "cnw", "name": "Connewitz", "stadt": "Leipzig", "bezirk": "Connewitz", "ortsangabe": "in Connewitz" }
+  ]
+}

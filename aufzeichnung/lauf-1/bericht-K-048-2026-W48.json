@@ -1,0 +1,1305 @@
+{
+  "kunde": {
+    "id": "K-048",
+    "name": "Studio Brückwerk"
+  },
+  "kw": "2026-W48",
+  "standorte": [
+    {
+      "id": "plg",
+      "name": "Plagwitz",
+      "alarm": "Kosten prüfen",
+      "zeilen": [
+        {
+          "label": "Besucher",
+          "m": "plg.besucher"
+        },
+        {
+          "label": "Gebucht",
+          "m": "plg.gebucht"
+        },
+        {
+          "label": "davon einer Anzeige zugeordnet",
+          "m": "plg.zugeordnet"
+        },
+        {
+          "label": "Gekommen",
+          "m": "plg.gekommen"
+        },
+        {
+          "label": "Abgeschlossen",
+          "m": "plg.abgeschlossen"
+        },
+        {
+          "label": "Werbeausgaben",
+          "m": "plg.ausgaben"
+        },
+        {
+          "label": "Kosten pro gebuchtem Termin",
+          "m": "plg.kosten"
+        }
+      ]
+    },
+    {
+      "id": "ghl",
+      "name": "Gohlis",
+      "alarm": "Attribution prüfen",
+      "zeilen": [
+        {
+          "label": "Besucher",
+          "m": "ghl.besucher"
+        },
+        {
+          "label": "Gebucht",
+          "m": "ghl.gebucht"
+        },
+        {
+          "label": "davon einer Anzeige zugeordnet",
+          "m": "ghl.zugeordnet"
+        },
+        {
+          "label": "Gekommen",
+          "m": "ghl.gekommen"
+        },
+        {
+          "label": "Abgeschlossen",
+          "m": "ghl.abgeschlossen"
+        },
+        {
+          "label": "Werbeausgaben",
+          "m": "ghl.ausgaben"
+        },
+        {
+          "label": "Kosten pro gebuchtem Termin",
+          "m": "ghl.kosten"
+        }
+      ]
+    }
+  ],
+  "abschnitte": [
+    {
+      "id": "ueberblick",
+      "titel": "Überblick",
+      "saetze": [
+        [
+          "Wochenbericht für ",
+          "Studio Brückwerk",
+          ", ",
+          {
+            "m": "kw"
+          },
+          " (",
+          {
+            "m": "zeitraum"
+          },
+          "), Zeitzone Europe/Berlin. Alle Daten sind fiktiv."
+        ]
+      ]
+    },
+    {
+      "id": "standort.plg",
+      "titel": "Plagwitz",
+      "saetze": [
+        [
+          {
+            "m": "plg.besucher"
+          },
+          " Besucher aus Anzeigen, ",
+          {
+            "m": "plg.gebucht"
+          },
+          " Buchungen im Kalender, davon ",
+          {
+            "m": "plg.zugeordnet"
+          },
+          " einer Anzeige zugeordnet."
+        ],
+        [
+          "Bei ",
+          {
+            "m": "plg.unbekannt"
+          },
+          " Buchungen ist die Herkunft unbekannt."
+        ],
+        [
+          "Nicht mitgezählt: ",
+          {
+            "m": "plg.doppelt"
+          },
+          " doppelte Buchung",
+          " und ",
+          {
+            "m": "plg.storniert"
+          },
+          " Stornierung",
+          "."
+        ],
+        [
+          "Kosten pro gebuchtem Termin: ",
+          {
+            "m": "plg.kosten"
+          },
+          ", also ",
+          {
+            "m": "plg.ausgaben"
+          },
+          " Werbeausgaben geteilt durch ",
+          {
+            "m": "plg.zugeordnet"
+          },
+          " zugeordnete Buchungen."
+        ],
+        [
+          "Gekommen: Bei ",
+          {
+            "m": "plg.gekommen"
+          },
+          " von ",
+          {
+            "m": "plg.termine"
+          },
+          " Terminen dieser Woche ist die Person erschienen. Abgeschlossen: nicht in den Beispieldaten."
+        ]
+      ]
+    },
+    {
+      "id": "standort.ghl",
+      "titel": "Gohlis",
+      "saetze": [
+        [
+          {
+            "m": "ghl.besucher"
+          },
+          " Besucher aus Anzeigen, ",
+          {
+            "m": "ghl.gebucht"
+          },
+          " Buchungen im Kalender, davon ",
+          {
+            "m": "ghl.zugeordnet"
+          },
+          " einer Anzeige zugeordnet."
+        ],
+        [
+          "Bei ",
+          {
+            "m": "ghl.unbekannt"
+          },
+          " Buchungen ist die Herkunft unbekannt."
+        ],
+        [
+          "Kosten pro gebuchtem Termin: nicht aussagekräftig, solange nur ",
+          {
+            "m": "ghl.zugeordnet"
+          },
+          " von ",
+          {
+            "m": "ghl.gebucht"
+          },
+          " Buchungen einer Anzeige zugeordnet ",
+          "ist",
+          ". Attribution prüfen."
+        ],
+        [
+          "Gekommen: Bei ",
+          {
+            "m": "ghl.gekommen"
+          },
+          " von ",
+          {
+            "m": "ghl.termine"
+          },
+          " Terminen dieser Woche ist die Person erschienen. Abgeschlossen: nicht in den Beispieldaten."
+        ]
+      ]
+    },
+    {
+      "id": "abweichungen",
+      "titel": "Abweichungen",
+      "saetze": [
+        [
+          "Plagwitz: Kosten pro gebuchtem Termin ",
+          {
+            "m": "plg.kostenDelta"
+          },
+          " gegenüber dem Median der vier Vorwochen (",
+          {
+            "m": "plg.kostenMedian"
+          },
+          ")."
+        ],
+        [
+          "Gohlis: ",
+          {
+            "m": "ghl.anteil"
+          },
+          " der Buchungen sind einer Anzeige zugeordnet, im Median der vier Vorwochen waren es ",
+          {
+            "m": "ghl.anteilMedian"
+          },
+          ". Attribution prüfen."
+        ]
+      ]
+    },
+    {
+      "id": "empfehlung",
+      "titel": "Empfehlung zur Prüfung",
+      "saetze": [
+        [
+          "Gohlis: Bei ",
+          {
+            "m": "ghl.unbekannt"
+          },
+          " von ",
+          {
+            "m": "ghl.gebucht"
+          },
+          " Buchungen fehlt die Kampagnenkennung. Buchungsstrecke und Kennung prüfen, Budget bis dahin nicht ändern."
+        ],
+        [
+          "Plagwitz: eine zweite Anzeigenvariante entwerfen und zur Freigabe vorlegen."
+        ]
+      ]
+    }
+  ],
+  "metriken": {
+    "kw": {
+      "id": "kw",
+      "label": "Kalenderwoche",
+      "art": "text",
+      "wert": 48,
+      "anzeige": "KW 48",
+      "rechnung": "ISO-Woche 2026-W48, Montag bis Sonntag in Europe/Berlin",
+      "quellen": []
+    },
+    "zeitraum": {
+      "id": "zeitraum",
+      "label": "Zeitraum",
+      "art": "text",
+      "wert": null,
+      "anzeige": "23.11. bis 29.11.2026",
+      "rechnung": "Erster und letzter Tag von 2026-W48",
+      "quellen": []
+    },
+    "schwelle": {
+      "id": "schwelle",
+      "label": "Schwelle für Abweichungen",
+      "art": "prozent",
+      "wert": 0.25,
+      "rechnung": "Fest im Code (SCHWELLE)",
+      "quellen": [],
+      "anzeige": "25 %"
+    },
+    "plg.ausgaben": {
+      "id": "plg.ausgaben",
+      "label": "Werbeausgaben",
+      "art": "euro",
+      "wert": 33000,
+      "rechnung": "Summe der 7 Zeilen = 330,00 €",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-23",
+          "text": "Mo 23.11. kmp_plg_probetraining: 47,10 €, 58 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-24",
+          "text": "Di 24.11. kmp_plg_probetraining: 48,20 €, 61 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-25",
+          "text": "Mi 25.11. kmp_plg_probetraining: 46,50 €, 55 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-26",
+          "text": "Do 26.11. kmp_plg_probetraining: 47,90 €, 63 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-27",
+          "text": "Fr 27.11. kmp_plg_probetraining: 48,80 €, 66 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-28",
+          "text": "Sa 28.11. kmp_plg_probetraining: 46,00 €, 49 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-29",
+          "text": "So 29.11. kmp_plg_probetraining: 45,50 €, 52 Besuche"
+        }
+      ],
+      "anzeige": "330,00 €"
+    },
+    "plg.besucher": {
+      "id": "plg.besucher",
+      "label": "Besucher aus Anzeigen",
+      "art": "anzahl",
+      "wert": 404,
+      "rechnung": "Summe der Besuche der Buchungsseite = 404",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-23",
+          "text": "Mo 23.11. kmp_plg_probetraining: 47,10 €, 58 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-24",
+          "text": "Di 24.11. kmp_plg_probetraining: 48,20 €, 61 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-25",
+          "text": "Mi 25.11. kmp_plg_probetraining: 46,50 €, 55 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-26",
+          "text": "Do 26.11. kmp_plg_probetraining: 47,90 €, 63 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-27",
+          "text": "Fr 27.11. kmp_plg_probetraining: 48,80 €, 66 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-28",
+          "text": "Sa 28.11. kmp_plg_probetraining: 46,00 €, 49 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-29",
+          "text": "So 29.11. kmp_plg_probetraining: 45,50 €, 52 Besuche"
+        }
+      ],
+      "anzeige": "404"
+    },
+    "plg.gebucht": {
+      "id": "plg.gebucht",
+      "label": "Gebucht",
+      "art": "anzahl",
+      "wert": 12,
+      "rechnung": "14 Einträge im Kalender, minus 1 Doppelbuchung, minus 1 Stornierung = 12",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-01",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-02",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-09",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-03",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-04",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-05",
+          "text": "Mi 25.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-10",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-06",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-07",
+          "text": "Fr 27.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-11",
+          "text": "Fr 27.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-08",
+          "text": "Sa 28.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-12",
+          "text": "So 29.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-13",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining; nicht gezählt, Duplikat von b-plg-48-03"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-14",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining; nicht gezählt, storniert"
+        }
+      ],
+      "anzeige": "12"
+    },
+    "plg.doppelt": {
+      "id": "plg.doppelt",
+      "label": "Doppelte Buchungen",
+      "art": "anzahl",
+      "wert": 1,
+      "rechnung": "Gleicher Kontakt, gleiches Angebot, gleiche Woche: nur die erste zählt",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-13",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining; Duplikat von b-plg-48-03"
+        }
+      ],
+      "anzeige": "1"
+    },
+    "plg.storniert": {
+      "id": "plg.storniert",
+      "label": "Stornierungen",
+      "art": "anzahl",
+      "wert": 1,
+      "rechnung": "Status „storniert“ im Kalender",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-14",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining"
+        }
+      ],
+      "anzeige": "1"
+    },
+    "plg.zugeordnet": {
+      "id": "plg.zugeordnet",
+      "label": "Einer Anzeige zugeordnet",
+      "art": "anzahl",
+      "wert": 8,
+      "rechnung": "Buchungen mit Kampagnenkennung dieses Standorts = 8",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-01",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-02",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-03",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-04",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-05",
+          "text": "Mi 25.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-06",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-07",
+          "text": "Fr 27.11. gebucht, kmp_plg_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-08",
+          "text": "Sa 28.11. gebucht, kmp_plg_probetraining"
+        }
+      ],
+      "anzeige": "8"
+    },
+    "plg.unbekannt": {
+      "id": "plg.unbekannt",
+      "label": "Herkunft unbekannt",
+      "art": "anzahl",
+      "wert": 4,
+      "rechnung": "12 gebucht minus 8 zugeordnet = 4",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-09",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-10",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-11",
+          "text": "Fr 27.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-12",
+          "text": "So 29.11. gebucht, ohne Kampagnenkennung"
+        }
+      ],
+      "anzeige": "4"
+    },
+    "plg.kosten": {
+      "id": "plg.kosten",
+      "label": "Kosten pro gebuchtem Termin",
+      "art": "euro",
+      "wert": 4125,
+      "anzeige": "41,25 €",
+      "rechnung": "330,00 € ÷ 8 zugeordnete Buchungen = 41,25 €",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-23",
+          "text": "Mo 23.11. kmp_plg_probetraining: 47,10 €, 58 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-24",
+          "text": "Di 24.11. kmp_plg_probetraining: 48,20 €, 61 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-25",
+          "text": "Mi 25.11. kmp_plg_probetraining: 46,50 €, 55 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-26",
+          "text": "Do 26.11. kmp_plg_probetraining: 47,90 €, 63 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-27",
+          "text": "Fr 27.11. kmp_plg_probetraining: 48,80 €, 66 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-28",
+          "text": "Sa 28.11. kmp_plg_probetraining: 46,00 €, 49 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "plg-2026-11-29",
+          "text": "So 29.11. kmp_plg_probetraining: 45,50 €, 52 Besuche"
+        }
+      ]
+    },
+    "plg.termine": {
+      "id": "plg.termine",
+      "label": "Termine dieser Woche",
+      "art": "anzahl",
+      "wert": 11,
+      "rechnung": "Bestätigte, nicht doppelte Buchungen mit Termin in dieser Woche",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-06",
+          "text": "Sa 21.11. gebucht, kmp_plg_probetraining; Termin Mo 23.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-07",
+          "text": "So 22.11. gebucht, kmp_plg_probetraining; Termin Di 24.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-13",
+          "text": "Sa 21.11. gebucht, ohne Kampagnenkennung; Termin Mo 23.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-01",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-02",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-03",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-04",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining; Termin Fr 27.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-05",
+          "text": "Mi 25.11. gebucht, kmp_plg_probetraining; Termin Do 26.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-06",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining; Termin Fr 27.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-09",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-10",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung; Termin Fr 27.11."
+        }
+      ],
+      "anzeige": "11"
+    },
+    "plg.gekommen": {
+      "id": "plg.gekommen",
+      "label": "Gekommen",
+      "art": "anzahl",
+      "wert": 9,
+      "rechnung": "Termine dieser Woche mit Status „erschienen“ = 9",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-06",
+          "text": "Sa 21.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-07",
+          "text": "So 22.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-47-13",
+          "text": "Sa 21.11. gebucht, ohne Kampagnenkennung; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-01",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-02",
+          "text": "Mo 23.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-03",
+          "text": "Di 24.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-05",
+          "text": "Mi 25.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-06",
+          "text": "Do 26.11. gebucht, kmp_plg_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-plg-48-09",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung; erschienen"
+        }
+      ],
+      "anzeige": "9"
+    },
+    "plg.abgeschlossen": {
+      "id": "plg.abgeschlossen",
+      "label": "Abgeschlossen",
+      "art": "fehlt",
+      "wert": null,
+      "rechnung": "Die Beispieldaten enthalten keine Vertragsabschlüsse.",
+      "quellen": [],
+      "anzeige": "nicht in den Beispieldaten"
+    },
+    "plg.anteil": {
+      "id": "plg.anteil",
+      "label": "Anteil zugeordnet",
+      "art": "prozent",
+      "wert": 0.6666666666666666,
+      "rechnung": "8 ÷ 12 = 67 %",
+      "quellen": [],
+      "anzeige": "67 %"
+    },
+    "plg.anteilMedian": {
+      "id": "plg.anteilMedian",
+      "label": "Anteil zugeordnet, Median der Vorwochen",
+      "art": "prozent",
+      "wert": 0.7142857142857143,
+      "rechnung": "Median von 71 %, 73 %, 71 %, 69 %",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W44",
+          "text": "KW 44: 71 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W45",
+          "text": "KW 45: 73 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W46",
+          "text": "KW 46: 71 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W47",
+          "text": "KW 47: 69 %"
+        }
+      ],
+      "anzeige": "71 %"
+    },
+    "plg.kostenMedian": {
+      "id": "plg.kostenMedian",
+      "label": "Kosten pro gebuchtem Termin, Median der Vorwochen",
+      "art": "euro",
+      "wert": 2995,
+      "rechnung": "Median von 29,80 €, 27,73 €, 30,10 €, 32,89 €",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W44",
+          "text": "KW 44: 29,80 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W45",
+          "text": "KW 45: 27,73 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W46",
+          "text": "KW 46: 30,10 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W47",
+          "text": "KW 47: 32,89 €"
+        }
+      ],
+      "anzeige": "29,95 €"
+    },
+    "plg.kostenDelta": {
+      "id": "plg.kostenDelta",
+      "label": "Abweichung der Kosten pro Termin",
+      "art": "delta",
+      "wert": 0.3772954924874791,
+      "rechnung": "(41,25 € − 29,95 €) ÷ 29,95 € = +38 %",
+      "quellen": [],
+      "anzeige": "+38 %"
+    },
+    "ghl.ausgaben": {
+      "id": "ghl.ausgaben",
+      "label": "Werbeausgaben",
+      "art": "euro",
+      "wert": 24500,
+      "rechnung": "Summe der 7 Zeilen = 245,00 €",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-23",
+          "text": "Mo 23.11. kmp_ghl_probetraining: 35,70 €, 46 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-24",
+          "text": "Di 24.11. kmp_ghl_probetraining: 34,30 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-25",
+          "text": "Mi 25.11. kmp_ghl_probetraining: 35,00 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-26",
+          "text": "Do 26.11. kmp_ghl_probetraining: 36,05 €, 47 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-27",
+          "text": "Fr 27.11. kmp_ghl_probetraining: 36,75 €, 48 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-28",
+          "text": "Sa 28.11. kmp_ghl_probetraining: 33,25 €, 43 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-29",
+          "text": "So 29.11. kmp_ghl_probetraining: 33,95 €, 44 Besuche"
+        }
+      ],
+      "anzeige": "245,00 €"
+    },
+    "ghl.besucher": {
+      "id": "ghl.besucher",
+      "label": "Besucher aus Anzeigen",
+      "art": "anzahl",
+      "wert": 318,
+      "rechnung": "Summe der Besuche der Buchungsseite = 318",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-23",
+          "text": "Mo 23.11. kmp_ghl_probetraining: 35,70 €, 46 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-24",
+          "text": "Di 24.11. kmp_ghl_probetraining: 34,30 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-25",
+          "text": "Mi 25.11. kmp_ghl_probetraining: 35,00 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-26",
+          "text": "Do 26.11. kmp_ghl_probetraining: 36,05 €, 47 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-27",
+          "text": "Fr 27.11. kmp_ghl_probetraining: 36,75 €, 48 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-28",
+          "text": "Sa 28.11. kmp_ghl_probetraining: 33,25 €, 43 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-29",
+          "text": "So 29.11. kmp_ghl_probetraining: 33,95 €, 44 Besuche"
+        }
+      ],
+      "anzeige": "318"
+    },
+    "ghl.gebucht": {
+      "id": "ghl.gebucht",
+      "label": "Gebucht",
+      "art": "anzahl",
+      "wert": 9,
+      "rechnung": "9 Einträge im Kalender, minus 0 Doppelbuchungen, minus 0 Stornierungen = 9",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-01",
+          "text": "Mo 23.11. gebucht, kmp_ghl_probetraining"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-02",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-03",
+          "text": "Di 24.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-04",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-05",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-06",
+          "text": "Do 26.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-07",
+          "text": "Fr 27.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-08",
+          "text": "Sa 28.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-09",
+          "text": "So 29.11. gebucht, ohne Kampagnenkennung"
+        }
+      ],
+      "anzeige": "9"
+    },
+    "ghl.doppelt": {
+      "id": "ghl.doppelt",
+      "label": "Doppelte Buchungen",
+      "art": "anzahl",
+      "wert": 0,
+      "rechnung": "Gleicher Kontakt, gleiches Angebot, gleiche Woche: nur die erste zählt",
+      "quellen": [],
+      "anzeige": "0"
+    },
+    "ghl.storniert": {
+      "id": "ghl.storniert",
+      "label": "Stornierungen",
+      "art": "anzahl",
+      "wert": 0,
+      "rechnung": "Status „storniert“ im Kalender",
+      "quellen": [],
+      "anzeige": "0"
+    },
+    "ghl.zugeordnet": {
+      "id": "ghl.zugeordnet",
+      "label": "Einer Anzeige zugeordnet",
+      "art": "anzahl",
+      "wert": 1,
+      "rechnung": "Buchungen mit Kampagnenkennung dieses Standorts = 1",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-01",
+          "text": "Mo 23.11. gebucht, kmp_ghl_probetraining"
+        }
+      ],
+      "anzeige": "1"
+    },
+    "ghl.unbekannt": {
+      "id": "ghl.unbekannt",
+      "label": "Herkunft unbekannt",
+      "art": "anzahl",
+      "wert": 8,
+      "rechnung": "9 gebucht minus 1 zugeordnet = 8",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-02",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-03",
+          "text": "Di 24.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-04",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-05",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-06",
+          "text": "Do 26.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-07",
+          "text": "Fr 27.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-08",
+          "text": "Sa 28.11. gebucht, ohne Kampagnenkennung"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-09",
+          "text": "So 29.11. gebucht, ohne Kampagnenkennung"
+        }
+      ],
+      "anzeige": "8"
+    },
+    "ghl.kosten": {
+      "id": "ghl.kosten",
+      "label": "Kosten pro gebuchtem Termin",
+      "art": "euro",
+      "wert": null,
+      "anzeige": "nicht aussagekräftig",
+      "rechnung": "245,00 € ÷ 1 zugeordnete Buchungen = 245,00 €; weniger als die Hälfte der Buchungen zugeordnet, daher nicht ausgewiesen",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-23",
+          "text": "Mo 23.11. kmp_ghl_probetraining: 35,70 €, 46 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-24",
+          "text": "Di 24.11. kmp_ghl_probetraining: 34,30 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-25",
+          "text": "Mi 25.11. kmp_ghl_probetraining: 35,00 €, 45 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-26",
+          "text": "Do 26.11. kmp_ghl_probetraining: 36,05 €, 47 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-27",
+          "text": "Fr 27.11. kmp_ghl_probetraining: 36,75 €, 48 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-28",
+          "text": "Sa 28.11. kmp_ghl_probetraining: 33,25 €, 43 Besuche"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json",
+          "kennung": "ghl-2026-11-29",
+          "text": "So 29.11. kmp_ghl_probetraining: 33,95 €, 44 Besuche"
+        }
+      ]
+    },
+    "ghl.termine": {
+      "id": "ghl.termine",
+      "label": "Termine dieser Woche",
+      "art": "anzahl",
+      "wert": 8,
+      "rechnung": "Bestätigte, nicht doppelte Buchungen mit Termin in dieser Woche",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-47-06",
+          "text": "Sa 21.11. gebucht, kmp_ghl_probetraining; Termin Mo 23.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-47-07",
+          "text": "So 22.11. gebucht, ohne Kampagnenkennung; Termin Di 24.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-01",
+          "text": "Mo 23.11. gebucht, kmp_ghl_probetraining; Termin Di 24.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-02",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-03",
+          "text": "Di 24.11. gebucht, ohne Kampagnenkennung; Termin Mi 25.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-04",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung; Termin Fr 27.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-05",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung; Termin Do 26.11."
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-06",
+          "text": "Do 26.11. gebucht, ohne Kampagnenkennung; Termin Fr 27.11."
+        }
+      ],
+      "anzeige": "8"
+    },
+    "ghl.gekommen": {
+      "id": "ghl.gekommen",
+      "label": "Gekommen",
+      "art": "anzahl",
+      "wert": 7,
+      "rechnung": "Termine dieser Woche mit Status „erschienen“ = 7",
+      "quellen": [
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-47-06",
+          "text": "Sa 21.11. gebucht, kmp_ghl_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-47-07",
+          "text": "So 22.11. gebucht, ohne Kampagnenkennung; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-01",
+          "text": "Mo 23.11. gebucht, kmp_ghl_probetraining; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-02",
+          "text": "Mo 23.11. gebucht, ohne Kampagnenkennung; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-03",
+          "text": "Di 24.11. gebucht, ohne Kampagnenkennung; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-04",
+          "text": "Mi 25.11. gebucht, ohne Kampagnenkennung; erschienen"
+        },
+        {
+          "datei": "daten/kalender/brueckwerk.json",
+          "kennung": "b-ghl-48-06",
+          "text": "Do 26.11. gebucht, ohne Kampagnenkennung; erschienen"
+        }
+      ],
+      "anzeige": "7"
+    },
+    "ghl.abgeschlossen": {
+      "id": "ghl.abgeschlossen",
+      "label": "Abgeschlossen",
+      "art": "fehlt",
+      "wert": null,
+      "rechnung": "Die Beispieldaten enthalten keine Vertragsabschlüsse.",
+      "quellen": [],
+      "anzeige": "nicht in den Beispieldaten"
+    },
+    "ghl.anteil": {
+      "id": "ghl.anteil",
+      "label": "Anteil zugeordnet",
+      "art": "prozent",
+      "wert": 0.1111111111111111,
+      "rechnung": "1 ÷ 9 = 11 %",
+      "quellen": [],
+      "anzeige": "11 %"
+    },
+    "ghl.anteilMedian": {
+      "id": "ghl.anteilMedian",
+      "label": "Anteil zugeordnet, Median der Vorwochen",
+      "art": "prozent",
+      "wert": 0.7,
+      "rechnung": "Median von 70 %, 80 %, 70 %, 67 %",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W44",
+          "text": "KW 44: 70 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W45",
+          "text": "KW 45: 80 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W46",
+          "text": "KW 46: 70 %"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W47",
+          "text": "KW 47: 67 %"
+        }
+      ],
+      "anzeige": "70 %"
+    },
+    "ghl.kostenMedian": {
+      "id": "ghl.kostenMedian",
+      "label": "Kosten pro gebuchtem Termin, Median der Vorwochen",
+      "art": "euro",
+      "wert": 3415,
+      "rechnung": "Median von 34,00 €, 30,25 €, 34,29 €, 40,17 €",
+      "quellen": [
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W44",
+          "text": "KW 44: 34,00 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W45",
+          "text": "KW 45: 30,25 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W46",
+          "text": "KW 46: 34,29 €"
+        },
+        {
+          "datei": "daten/meta/brueckwerk.json, daten/kalender/brueckwerk.json",
+          "kennung": "2026-W47",
+          "text": "KW 47: 40,17 €"
+        }
+      ],
+      "anzeige": "34,15 €"
+    }
+  },
+  "kandidaten": [
+    {
+      "id": "variante_entwerfen:plg",
+      "teile": [
+        "Plagwitz: eine zweite Anzeigenvariante entwerfen und zur Freigabe vorlegen."
+      ]
+    },
+    {
+      "id": "zuordnung_pruefen:ghl",
+      "teile": [
+        "Gohlis: Bei ",
+        {
+          "m": "ghl.unbekannt"
+        },
+        " von ",
+        {
+          "m": "ghl.gebucht"
+        },
+        " Buchungen fehlt die Kampagnenkennung. Buchungsstrecke und Kennung prüfen, Budget bis dahin nicht ändern."
+      ]
+    },
+    {
+      "id": "nichts_aendern",
+      "teile": [
+        "Budgets und Anzeigen unverändert lassen."
+      ]
+    }
+  ],
+  "gewaehlt": [
+    "zuordnung_pruefen:ghl",
+    "variante_entwerfen:plg"
+  ],
+  "hinweise": []
+}

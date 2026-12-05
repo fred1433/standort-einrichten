@@ -1,0 +1,9 @@
+{
+  "hinweis": "Fiktive Kunden",
+  "K-048": {
+    "name": "Studio Brückwerk",
+    "standorte": [{ "id": "plg", "name": "Plagwitz" }, { "id": "ghl", "name": "Gohlis" }],
+    "meta": "daten/meta/brueckwerk.json",
+    "kalender": "daten/kalender/brueckwerk.json"
+  }
+}

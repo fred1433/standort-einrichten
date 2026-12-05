@@ -1,0 +1,10 @@
+{
+  "id": "zlg_bw_0001",
+  "status": "bezahlt",
+  "kunde": { "id": "K-048", "name": "Studio Brückwerk", "branche": "fitnessstudio" },
+  "paket": { "name": "Beispielpaket", "anzeigenJeStandort": 4 },
+  "standorte": [
+    { "id": "plg", "name": "Plagwitz", "stadt": "Leipzig", "bezirk": "Plagwitz", "ortsangabe": "in Plagwitz" },
+    { "id": "ghl", "name": "Gohlis", "stadt": "Leipzig", "bezirk": "Gohlis", "ortsangabe": "in Gohlis" }
+  ]
+}
