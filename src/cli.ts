@@ -59,7 +59,7 @@ const befehle: Record<string, (args: string[]) => number> = {
     const speicher = new Vorgangsspeicher(lesen(join(ZUSTAND, 'verarbeitet.json'), {}));
     const e = einrichten(zahlung, bestand, speicher);
     if (e.art === 'ungueltig' || e.art === 'ignoriert' || e.art === 'gestoppt') {
-      console.log(`${e.art === 'gestoppt' ? 'Angehalten' : e.art === 'ignoriert' ? 'Ignoriert' : 'Ungültig'}: ${e.grund}`);
+      console.log(e.art === 'gestoppt' ? e.grund : `${e.art === 'ignoriert' ? 'Ignoriert' : 'Ungültig'}: ${e.grund}`);
       return e.art === 'ignoriert' ? 0 : 2;
     }
     if (e.art === 'bereits_verarbeitet') {
@@ -71,12 +71,12 @@ const befehle: Record<string, (args: string[]) => number> = {
     schreiben(join(ordner, 'dossiers.json'), e.dossiers);
     schreiben(join(ordner, 'vorgemerkt.json'), e.vorgemerkt);
     for (const d of e.dossiers) schreiben(join(ordner, `dossier-${d.standort.id}.md`), dossierMarkdown(d));
-    console.log(`${e.dossiers.length} Dossiers angelegt in ${ordner}/`);
+    console.log(`${e.dossiers.length} ${e.dossiers.length === 1 ? 'Dossier' : 'Dossiers'} angelegt in ${ordner}/`);
     for (const d of e.dossiers) {
       const offen = d.schritte.filter((s) => s.zustand === 'fehlt_noch').map((s) => s.id);
       console.log(`  ${d.id}: fehlt noch [${offen.join(', ')}]`);
     }
-    console.log(`${e.vorgemerkt.length} Aktionen zur Freigabe vorgemerkt: ${e.vorgemerkt.map((a) => a.vorgangId).join(', ')}`);
+    console.log(`${e.vorgemerkt.length} ${e.vorgemerkt.length === 1 ? 'Aktion' : 'Aktionen'} zur Freigabe vorgemerkt${e.vorgemerkt.length ? ': ' + e.vorgemerkt.map((a) => a.vorgangId).join(', ') : '.'}`);
     return 0;
   },
 
